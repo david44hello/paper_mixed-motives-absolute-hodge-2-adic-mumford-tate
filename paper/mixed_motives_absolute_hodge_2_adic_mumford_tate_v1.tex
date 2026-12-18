@@ -1,0 +1,1878 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The Mumford-Tate Conjecture Holds at the Prime 2 for Mixed Motives}, pdfauthor={Dave Goel}}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Ql}{\mathbb{Q}_\ell}
+\newcommand{\Zl}{\mathbb{Z}_\ell}
+\newcommand{\Kbar}{\overline{K}}
+\newcommand{\GK}{\mathrm{Gal}(\Kbar/K)}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\AJ}{\mathrm{AJ}}
+\newcommand{\Ru}{R_u}
+\newcommand{\MM}{\mathsf{MM}}
+\providecommand{\QQ}{\mathbb{Q}}
+\providecommand{\ZZ}{\mathbb{Z}}
+\providecommand{\CC}{\mathbb{C}}
+\providecommand{\GG}{\mathbb{G}}
+\providecommand{\GL}{\mathrm{GL}}
+\providecommand{\gr}{\mathrm{gr}}
+\providecommand{\Gal}{\mathrm{Gal}}
+\providecommand{\Aut}{\mathrm{Aut}}
+\providecommand{\Hom}{\mathrm{Hom}}
+\providecommand{\Isom}{\mathrm{Isom}}
+\providecommand{\dR}{\mathrm{dR}}
+\providecommand{\et}{\mathrm{\acute et}}
+
+\title[The Mumford--Tate conjecture at the prime $2$ for mixed motives]{The Mumford--Tate Conjecture Holds at the Prime $2$ for Mixed Motives}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14C30; Secondary 14C15, 11F80, 14C25}
+\keywords{mixed motives, Nori motives, Mumford--Tate conjecture, absolute Hodge classes, mixed Hodge structures, Galois representations, Abel--Jacobi map, algebraic cycles}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $K$ be a finitely generated subfield of $\C$ and $M$ a mixed Nori motive over $K$, for instance the relative cohomology of a pair
+of algebraic varieties over $K$, possibly open or singular. We prove that rational Hodge classes in the realizations of $M$ are
+absolute Hodge: their conjugates under every automorphism of $\C$ are again Hodge classes, compatibly in algebraic de Rham
+cohomology and in $2$-adic \'etale cohomology. We prove the Mumford--Tate conjecture for $M$ at the prime $2$: the identity
+component of the Zariski closure of the $2$-adic Galois image is the $2$-adic scalar extension of the mixed Mumford--Tate group,
+including its unipotent radical, and the full $2$-adic Galois group, with its group of components, is determined by one rational
+group. As a consequence, for cycles homologous to zero on a smooth projective variety over $K$, the kernel of Griffiths' complex
+Abel--Jacobi map on any finite list of cycles equals, integrally, the kernel of the $2$-adic Abel--Jacobi map with values in
+the torsion-free quotient of $2$-adic cohomology; in particular a cycle
+has non-torsion complex Abel--Jacobi image if and only if its $2$-adic image is non-torsion, and an extension of motives splits
+as mixed Hodge structures if and only if it splits $2$-adically. At an odd prime $\ell$ the same statements hold only under two explicit
+hypotheses on the odd-prime comparison machinery that we use; these are not proved here, and we isolate
+exactly where they enter.
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
+2026-12-18, 18:30 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25394385}{doi:10.5281/zenodo.25394385} (latest version at \href{https://doi.org/10.5281/zenodo.25394384}{doi:10.5281/zenodo.25394384}); GitHub (tag v1): \url{https://github.com/david44hello/paper_mixed-motives-absolute-hodge-2-adic-mumford-tate}}
+\setcounter{footnote}{1}
+
+\section{Introduction}\label{sec:intro}
+
+\noindent\textbf{Results.}
+\begin{itemize}
+\item We prove the Mumford--Tate conjecture at $\ell=2$ for all mixed motives over finitely generated subfields of $\C$, including
+  the unipotent radical (Theorem~\ref{thm:A}). Over number fields the dyadic comparison is \cite[Thm.~15.3]{OpenAI-ZP}; we extend it
+  to finitely generated fields. For $1$-motives the unipotent part was previously known at every $\ell$ \cite{Jossen14}.
+\item We prove that Hodge classes in the realizations of mixed motives are absolute Hodge in de Rham and $2$-adic cohomology
+  (Theorem~\ref{thm:B}), extending Deligne's question \cite{Deligne82} from smooth projective varieties to arbitrary pairs.
+\item We identify the full $2$-adic Galois group, including its components, with the scalar extension of one rational group
+  (Corollary~\ref{cor:full}).
+\item Griffiths' Abel--Jacobi map and the $2$-adic Abel--Jacobi map (with values in the torsion-free quotient of $2$-adic cohomology,
+  as in \cite{Charles}) have the same kernel on cycles defined over $K$, integrally (Corollary~\ref{cor:AJ}).
+\item At every odd prime $\ell$, all of the above hold under hypothesis $(W_\ell)$ (Definition~\ref{hyp:W}), and, for the \'etale part of
+  Theorem~\ref{thm:B} and for the full group, also $(P_\ell)$ (Definition~\ref{hyp:P}). Table~\ref{tab:deps} lists every dependency.
+\end{itemize}
+
+Throughout, $K\subset\C$ is a field finitely generated over $\Q$, $\Kbar$ its algebraic closure in $\C$, and $\MM(K)$ the
+$\Q$-linear Tannakian category of mixed Nori motives over $K$ \cite{HMS}, with its Betti, algebraic de Rham and $\ell$-adic
+realizations and the comparison isomorphisms between them. For $M\in\MM(K)$ write $V=H_B(M)$ for the graded-polarizable rational
+mixed Hodge structure, $V_\ell=V\otimes\Ql$ with its continuous action $\rho_\ell$ of $\GK$, and
+\[
+  \MT(M)\subset \mathrm{GL}(V)\times\mathbb{G}_m
+\]
+for the Mumford--Tate group of $V\oplus\Q(1)$: the subgroup fixing every Hodge class in every tensor construction
+$T^{a,b}(V)\otimes\Q(c)$ \cite{Andre92}. It is connected, and its unipotent radical $\Ru(\MT(M))$ acts trivially on
+$\Gr^W_\bullet V$. Let $G_\ell(M)$ be the Zariski closure of $\rho_\ell(\GK)$ in $\mathrm{GL}(V_\ell)\times\mathbb{G}_m$ (with
+the cyclotomic character on the second factor).
+
+\begin{mainthm}[Mumford--Tate for mixed motives]\label{thm:A}
+For every $M\in\MM(K)$,
+\[
+  G_2(M)^{\circ} \;=\; \MT(M)\otimes_{\Q}\Q_2 \qquad\text{inside } \mathrm{GL}(V_2)\times\mathbb{G}_m ,
+\]
+in particular $\Ru(G_2(M)^\circ)=\Ru(\MT(M))\otimes\Q_2$. For an odd prime $\ell$ satisfying $(W_\ell)$, the same holds with $2$
+replaced by $\ell$.
+\end{mainthm}
+
+\begin{mainthm}[Absolute Hodge classes for mixed motives]\label{thm:B}
+Let $M\in\MM(K)$, let $T$ be a tensor construction on $M\oplus\Q(1)$, and let $v\in T_B$ be a Hodge class, i.e.\
+$v\in W_0T_B\cap F^0 T_{B,\C}$ rational. For every $\sigma\in\mathrm{Aut}(\C)$ the conjugate class $v^\sigma$, defined through
+algebraic de Rham cohomology, is a rational Hodge class of $T^\sigma$, and its $2$-adic component is the transport of $v\otimes1$ by
+$\sigma$. The same holds for the $\ell$-adic component at an odd prime $\ell$ satisfying $(W_\ell)$ and $(P_\ell)$.
+\end{mainthm}
+
+\begin{maincor}[The full Galois group]\label{cor:full}
+There is an algebraic group $G(M)$ over $\Q$ with $G(M)^\circ=\MT(M)$ such that $G_2(M)=G(M)\otimes\Q_2$, and
+$G_\ell(M)=G(M)\otimes\Ql$ for every odd $\ell$ satisfying $(W_\ell)$ and $(P_\ell)$. Its component group is the image of $\GK$ acting on
+the Hodge classes of the tensor constructions; the corresponding finite extension of $K$ is generated by their de Rham coordinates.
+\end{maincor}
+
+\begin{maincor}[Abel--Jacobi kernels]\label{cor:AJ}
+Let $X/K$ be smooth projective, $r\ge1$, and $Z_1,\dots,Z_s$ cycles of codimension $r$ on $X$ defined over $K$ whose classes in
+$H^{2r}(X_\C,\Z(r))$ vanish. Let $\AJ_\C\colon\Z^s\to J^r(X_\C)$ and $\AJ_\ell\colon\Zl^s\to H^1(K,\,T_\ell)$ be the Griffiths and continuous
+$\ell$-adic Abel--Jacobi maps, where $T_\ell$ is the torsion-free quotient of $H^{2r-1}(X_{\Kbar},\Zl(r))$. Then
+\[
+  \ker(\AJ_\ell) \;=\; \ker(\AJ_\C)\otimes\Zl
+\]
+for $\ell=2$, and for every odd $\ell$ satisfying $(W_\ell)$. In particular $\AJ_\C(Z)$ is non-torsion if and only if $\AJ_2(Z)$ is
+non-torsion, for any single cycle $Z$.
+\end{maincor}
+
+\noindent\textbf{Status of the inputs.}
+For smooth projective varieties the absolute Hodge property in de Rham and $2$-adic cohomology is \cite[Thm.~1.1]{House121};
+\cite{Hex01938} proposes a deduction of the absolute Hodge property and the Mumford--Tate conjecture at every prime from results of the
+recent preprints \cite{OpenAI-ZP,OpenAI-M,OpenAI-ADC,OpenAI-ATG}. For $1$-motives the mixed statement follows from the case of abelian varieties by Jossen
+\cite{Jossen14}. For mixed motives over number fields, the comparison of the Zariski closure of the dyadic image with the
+Mumford--Tate group is \cite[Thm.~15.3]{OpenAI-ZP}. Our results at $\ell=2$ and in de Rham cohomology rest only on the dyadic inputs
+\cite{OpenAI-ZP,OpenAI-M,House121} (and the structural results \cite[Lemma~4.1]{LL}, \cite[Prop.~3.1]{House119} on affine
+presentations, and \cite{BPS}), which are stated as theorems in their sources; they do not use \cite{Hex01938}. The
+corollary on relations among periods (Corollary~\ref{mz:cor:periods}) also uses the period theorem \cite[Thm.~5.2(4)]{House119};
+no other result uses it.
+At odd primes we use the transport mechanism of \cite[Prop.~7.3]{Wang}. Wang describes his odd-prime verification as proposed and
+lists three requirements for it \cite[p.~1 and App.~A, pp.~107--108]{Wang}: simultaneous realization of the selected finite tests,
+control uniform in the replication parameter in the stated order of limits, and the transport estimate for mixed label alphabets. We
+assume the resulting local measurement and transport assertions for the mixed tests of Section~\ref{sec:core}, over every
+number field and for every finite list of tests, as hypothesis $(W_\ell)$ (Definition~\ref{hyp:W}); it is a property of $\ell$ alone. For the \'etale
+conjugates of Theorem~\ref{thm:B} at odd $\ell$ we also use the odd-prime \'etale clause of \cite[Thm.~A]{Hex01938} for smooth
+projective varieties over number fields, recorded as $(P_\ell)$ (Definition~\ref{hyp:P}). We call a prime $\ell$ \emph{covered} if $\ell=2$ or $(W_\ell)$ holds, and \emph{fully
+covered} if $\ell=2$ or both $(W_\ell)$ and $(P_\ell)$ hold. Table~\ref{tab:deps} lists the dependencies.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\hline
+Result & $\ell=2$ and de Rham & odd $\ell$\\
+\hline
+Theorem~\ref{thm:A} (Mumford--Tate, mixed) & unconditional & $(W_\ell)$\\
+Theorem~\ref{thm:B} (absolute Hodge) & de Rham and $2$-adic: unconditional & \'etale at $\ell$: $(W_\ell)$ + $(P_\ell)$\\
+Corollary~\ref{cor:full} (full group) & $G_2$: unconditional & $G_\ell$: $(W_\ell)$ + $(P_\ell)$\\
+Corollary~\ref{cor:AJ} (Abel--Jacobi kernels) & unconditional & $(W_\ell)$\\
+Remark~\ref{rem:split} (splitting) & unconditional & $(W_\ell)$\\
+Corollary~\ref{mz:cor:periods} (periods) & uses \cite[Thm.~5.2(4)]{House119} & --\\
+\hline
+\end{tabular}
+\smallskip
+\caption{Dependencies of the main results. ``Unconditional'' means: using only the cited dyadic theorems.}\label{tab:deps}
+\end{table}
+
+\begin{remark}[Splitting of extensions]\label{rem:split}
+Let $0\to A\to E\to B\to0$ be an exact sequence in $\MM(K)$. Then it splits as rational mixed Hodge structures if and only if its
+$2$-adic realization splits as a $\GK$-representation; the same holds at an odd prime $\ell$ satisfying $(W_\ell)$. Indeed, apply
+Theorem~\ref{thm:A} to $A\oplus E\oplus B$ and consider the linear map $\Hom(B,E)\to\mathrm{End}(B)$ induced by $E\to B$. A splitting
+is a preimage of $\mathrm{id}_B$ that is a Hodge class, respectively invariant under an open subgroup of $\GK$; by Theorem~\ref{thm:A}
+and (MT3) the invariants of every sufficiently small open subgroup (one whose image lies in $G_\ell(A\oplus E\oplus B)^\circ$) are the
+Hodge classes tensored with $\Ql$, and the existence of a preimage of $\mathrm{id}_B$ in this space commutes with field extension.
+A splitting fixed by an open normal subgroup can be averaged over the finite quotient to give a $\GK$-equivariant one. (A splitting
+of the de Rham filtered vector space alone does not detect non-split extensions, and a motivic splitting is a separate question.)
+\end{remark}
+For the Abel--Jacobi comparison, the case of algebraically trivial cycles reduces to curves; it is described as well known, though
+not stated explicitly in the literature, in \cite[Remark~2]{Charles}; Charles also treats variational cases under restrictions on
+fixed parts \cite[pp.~3--4]{Charles}. Corollary~\ref{cor:AJ} covers arbitrary homologically trivial cycles, in particular those with
+non-trivial Griffiths class.
+
+\noindent\textbf{Strategy.}
+Over number fields we recover the equations of the connected Galois group by testing all weights together (at $\ell=2$ by
+\cite[Thm.~15.3]{OpenAI-ZP}, at odd $\ell$ under $(W_\ell)$).
+To show that a Galois-stable rational line is Hodge, we compute intersections on the original Hodge grid
+before passing to odd-prime digits. This order allows the line to approach a step of the rescaled filtration.
+Conversely, every Hodge vector is fixed over a finite extension.
+For finitely generated fields we show that each Hodge class at the given embedding persists at nearby algebraic points.
+Projection to weight zero identifies the conjugate class, and comparison at two embeddings verifies its de Rham coordinates.
+Intersecting the common invariant space with the integral lattice gives the Abel--Jacobi relations.
+
+\section{Mixed motives, realizations and Mumford--Tate groups}\label{sec:setup}
+
+\subsection{Nori motives}
+Let $K\subset\C$ be finitely generated over $\Q$. Nori's category $\MM(K)$ of mixed motives over $K$ is a $\Q$-linear rigid abelian
+tensor category, Tannakian with fibre functor the Betti realization $H_B$ attached to the inclusion $K\subset\C$ \cite{HMS}. It
+carries the algebraic de Rham realization $H_{dR}$ (a finite-dimensional $K$-vector space with Hodge and weight filtrations), the
+$\ell$-adic realizations $H_\ell$ (continuous representations of $\GK$ on finite-dimensional $\Ql$-spaces with a weight
+filtration), and comparison isomorphisms
+\[
+  H_B(M)\otimes_\Q\C \xrightarrow{\ \sim\ } H_{dR}(M)\otimes_K\C,\qquad H_B(M)\otimes_\Q\Ql \xrightarrow{\ \sim\ } H_\ell(M),
+\]
+compatible with tensor structures and weight filtrations. Every object of $\MM(K)$ has a functorial weight filtration $W_\bullet$ whose
+graded pieces lie in the full Tannakian subcategory generated by the motives $H^n(X)$ of smooth projective varieties $X/K$
+\cite[\S10.2]{HMS}. Every object is a subquotient of a tensor construction (sums, tensor products, duals and Tate twists) on objects
+$H^n(X,Y)$ with $X$ affine and $Y\subset X$ closed (Nori's basic lemma; see \cite[Prop.~3.1]{House119} for the affine presentations
+used below).
+
+\subsection{Mumford--Tate groups}\label{ss:MT}
+For a graded-polarizable rational mixed Hodge structure $V$ put $V^+=V\oplus\Q(1)$ and let $T^{a,b}(V^+)=(V^+)^{\otimes a}\otimes
+(V^{+\vee})^{\otimes b}$. A \emph{Hodge class} in a tensor construction $T$ is an element of $W_0T\cap F^0T_\C$ that is rational. The
+Mumford--Tate group $\MT(V)\subset\mathrm{GL}(V)\times\mathbb{G}_m$ is the subgroup fixing every Hodge class in every
+$T^{a,b}(V^+)$. We use the following facts \cite[\S\S1--2]{Andre92}.
+\begin{enumerate}
+\item[(MT1)] $\MT(V)$ is connected, and $\MT(\Gr^W V)$ is reductive.
+\item[(MT2)] The restriction map $\MT(V)\to\MT(\Gr^W V)$ is surjective, and its kernel is the unipotent radical
+  $\Ru(\MT(V))$; it acts trivially on $\Gr^W V$, so its Lie algebra lies in $W_{-1}\mathrm{End}(V)$.
+\item[(MT3)] (Observability) A vector of a tensor construction on $V^+$ is fixed by $\MT(V)$ if and only if it is a Hodge class.
+  Hence $\MT(V)$ is the stabilizer of finitely many Hodge classes.
+\end{enumerate}
+For $M\in\MM(K)$ we write $\MT(M)=\MT(H_B(M))$.
+
+\subsection{Galois groups and first reductions}
+For $M\in\MM(K)$ let $G_\ell(M)$ be the Zariski closure of the image of $\GK$ in $\mathrm{GL}(H_\ell(M))\times\mathbb{G}_m$, the
+second factor through the cyclotomic character, viewed inside $\mathrm{GL}(V_\ell)\times\mathbb{G}_m$ by comparison.
+
+\begin{lemma}\label{lem:reductions}
+\begin{enumerate}
+\item $G_\ell(M)^\circ$ and $\MT(M)$ do not change when $K$ is replaced by a finite extension inside $\C$.
+\item If $M'$ is a subquotient of a tensor construction on $M$, then the induced homomorphism maps $\MT(M)$ onto $\MT(M')$ and
+  $G_\ell(M)^\circ$ onto $G_\ell(M')^\circ$. Hence Theorem~\ref{thm:A} for $M$ implies it for $M'$.
+\item $G_\ell(M)^\circ$ maps onto $G_\ell(\Gr^W M)^\circ$, and $\MT(M)$ maps onto $\MT(\Gr^W M)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The image of an open subgroup has the same identity component of Zariski closure; $\MT$ depends only on $H_B(M)$.
+(2) For $\MT$ this is \cite[\S\S1--2]{Andre92}; for $G_\ell$ the image of a Zariski closure under a homomorphism of algebraic groups is
+the Zariski closure of the image, and identity components map onto identity components. (3) is the case
+$M'=\Gr^W M$ of (2) together with (MT2).
+\end{proof}
+
+By Lemma~\ref{lem:reductions}(2) and Nori's basic lemma, Theorem~\ref{thm:A} for all of $\MM(K)$ follows from the case of finite
+direct sums of objects $H^n(X,Y)$ with $X$ affine, together with $\Q(1)$.
+
+\begin{remark}[Where the new content lies]\label{rem:unipotent}
+For any $M$, Lemma~\ref{lem:reductions}(3) shows that $G_\ell(M)^\circ$ maps onto
+$G_\ell(\Gr^W M)^\circ$ and that $\MT(M)$ maps onto $\MT(\Gr^W M)$; for the direct sum $\Gr^W M$ of the pure weight-graded motives, a summand of cohomology of smooth projective varieties up to twists (Lemma~\ref{mz:lem:gr}),
+the two images agree after $\otimes\Ql$ for $\ell=2$ by Corollary~\ref{cor:two} and Theorem~\ref{thm:A}, and for odd $\ell$
+under $(W_\ell)$.
+Once either inclusion of the two connected groups is known, equality is equivalent to equality of their unipotent radicals,
+$\Ru(G_\ell(M)^\circ)=\Ru(\MT(M))\otimes\Ql$ (a common reductive quotient alone does not suffice: two distinct unipotent conjugates
+of the diagonal torus in the upper triangular group have the same image and trivial radicals). In particular Theorem~\ref{thm:A}
+detects the splitting of geometric extensions independently of $\ell$. Section~\ref{sec:core} proves both inclusions
+$G_\ell(M)^\circ\subset\MT(M)\otimes\Ql$ and $\MT(M)\otimes\Ql\subset G_\ell(M)^\circ$ at once at odd $\ell$ under $(W_\ell)$, testing equations across
+all weights together, so that the unipotent radical is not treated separately; it does not use Theorem~\ref{thm:B}.
+\end{remark}
+
+\section{Inputs}\label{sec:inputs}
+
+We use the following results, quoted with their numbering in the sources.
+
+\begin{remark}[The smooth projective case]\label{rem:in-pure}
+For smooth projective varieties, \cite[Thms.~A, B]{Hex01938} proposes the absolute Hodge property and the Mumford--Tate conjecture
+at every prime, by a deduction from results of the recent preprints \cite{OpenAI-ZP,OpenAI-M,OpenAI-ADC,OpenAI-ATG}; its author
+states that these deductions, including the odd-prime extension \cite[Prop.~A.1]{Hex01938}, await independent verification. We do
+not use \cite{Hex01938} at $\ell=2$ or in de Rham cohomology: there we use \cite[Thm.~1.1]{House121} and the results quoted below.
+At odd $\ell$ we use exactly one statement from \cite{Hex01938}, recorded as the following hypothesis.
+\end{remark}
+
+\begin{definition}[Odd-prime \'etale conjugation for smooth projective varieties $(P_\ell)$]\label{hyp:P}
+For an odd prime $\ell$, $(P_\ell)$ is the \'etale clause of \cite[Thm.~A]{Hex01938} at $\ell$ for smooth projective varieties over
+number fields: if $X$ is smooth projective over a number field $K\subset\C$, $e\in H^{2p}(X(\C),\Q(p))$ is of type $(0,0)$ and
+$\sigma\in\mathrm{Aut}(\C)$, then $e^\sigma=c_{X^\sigma}^{-1}\sigma_{dR}c_X(e)$ is rational of type $(0,0)$ and
+$u_{\sigma,\ell}(e\otimes1)=e^\sigma\otimes1$, where $u_{\sigma,\ell}$ is transport in \'etale cohomology expressed in the two Betti
+markings.
+\end{definition}
+
+\begin{theorem}[{\cite[Thm.~15.3]{OpenAI-ZP}}]\label{thm:in-ZP}
+``In ordinary mathematics, let $V$ be a PG system on level with arithmetic level as above [i.e.\ as in
+\cite[Defs.~6.4--6.7 and p.~134]{OpenAI-ZP}]. On any smooth irreducible base of definition, the Zariski closure
+of the dyadic arithmetic image is the scalar extension to $\Q_2$ of the generic Mumford--Tate group. This holds also after restriction
+to smooth irreducible subvarieties over $\overline{\Q}$, with the field of definition enlarged accordingly.''
+\end{theorem}
+
+\begin{proposition}[{\cite[Prop.~3.1]{House119}}]\label{prop:in-119}
+Here $k=\overline{\Q}\subset\C$.
+``For any algebraic pair $(X,Y)$ over $k$, with $Y$ closed in $X$, the comparison triple of $H^q(X,Y)$ admits a presentation over a
+point in the sense of [OpenAI-ZP, Definitions~6.4 and 6.7]. This holds jointly for a finite list, with arbitrary Tate twists.''
+\end{proposition}
+
+\begin{corollary}[The prime $2$]\label{cor:two}
+Let $K$ be a number field and $M\in\MM(K)$. Then $G_2(M)^\circ=\MT(M)\otimes\Q_2$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:reductions}(2) and \cite[Lemma~4.1]{LL} we may take $M$ to be a finite direct sum of top cohomologies
+$H^{r}(U)(b)$ of smooth affine $U/K$ with $\dim U=r$, together with $\Q(1)$. Over a point the unit is an anchor
+\cite[Def.~6.5]{OpenAI-ZP} and each $H^r(U)(b)$ is a generator \cite[Def.~6.7]{OpenAI-ZP}, so $M$ is a PG system over the point
+(alternatively, use Proposition~\ref{prop:in-119}). After a finite extension of $K$ one stabilizes a lattice and kills the
+arithmetic action modulo $4$ \cite[p.~134]{OpenAI-ZP}, so the level hypotheses of Theorem~\ref{thm:in-ZP} hold. Over a point the
+generic Mumford--Tate group is $\MT(M)$ and the dyadic arithmetic image is the image of $\mathrm{Gal}(\Kbar/K)$ in $H_2(M)$, whose
+Zariski closure has identity component $G_2(M)^\circ$ by Lemma~\ref{lem:reductions}(1).
+\end{proof}
+
+\begin{remark}
+At odd primes the odd-prime comparison of \cite[Props.~5.7, 7.3, Thm.~5.9]{Wang} is stated for pure outputs (see
+\cite[Prop.~1.4(1), pp.~5--6]{Wang}) and its author describes its verification as proposed; it does not control nonsplit extensions.
+Section~\ref{sec:core} adapts its transport mechanism to mixed outputs, and records what it assumes as $(W_\ell)$
+(Definition~\ref{hyp:W}). The odd-prime results of Section~\ref{sec:core} use $(W_\ell)$ only, not $(P_\ell)$.
+\end{remark}
+
+\section{Conditional comparison at odd primes over number fields}\label{sec:core}
+
+Wang describes the odd-prime comparison as a candidate result
+\cite[pp.~1--2, 4, 107--108]{Wang}. We separate its analytic
+requirements from the Hodge and group arguments below. The mixed
+labels in that construction have orders $2^a\ell^b$. The use of
+mixed Hodge structures is a separate issue.
+
+\smallskip
+\noindent\textbf{Measurement terminology.}
+We follow \cite[\S1.1]{Wang} and
+\cite[\S\S11.1, 12.1]{OpenAI-ZP}. As the measurement scale
+$k\to\infty$, put $r=\log k$. A \emph{wire} is a finite abelian group $A$
+whose characters are called labels. For a Betti lattice $\Lambda$
+put $\Lambda_\ell=\Lambda\otimes\Zl$. A \emph{band} $[a,b)$
+of integer digits gives the wire
+$(\ell^{-b}\Lambda_\ell/\ell^{-a}\Lambda_\ell)^{\oplus 2}$,
+using two real copies per complex coordinate.
+Digit $j$ has position $j\log\ell/r$. A \emph{marker} reads
+the label digits above a prescribed position. The binary
+\emph{pad} is the completion obtained by extending dyadic bands
+with cold digits below and hot digits above.
+
+The \emph{cold} state observes nothing and has size $0$.
+The \emph{hot} state observes the entire label and has size
+$\lim(\log|A|)/r$. To obtain \emph{signal units} for one
+copy ($N=1$), divide lengths from cold by $Tr$ and squared
+distances by $T^2r$, where $T$ is the temperature gap between
+the two states. In the \emph{macroscopic order} on a wire,
+$X\le Y$ means that the identity is an arrow from $X$ to $Y$,
+i.e.\ its defect vanishes in signal units. Mutual inequalities
+identify objects. A \emph{packet} $\Pi$ is a set of complex
+embeddings of a data field $L$. Its \emph{mass} is
+$|\Pi|/[L:\Q]$.
+
+\begin{definition}[Odd-prime transport $(W_\ell)$]\label{hyp:W}
+For an odd prime $\ell$, $(W_\ell)$ asserts the following
+for every number field $K\subset\C$ and every finite list of
+sums as in Theorem~\ref{thm:odd} below. The list may also
+include the unit, the Tate line, integral
+Tate twists, finite sums, positive tensor constructions and images
+of rational symmetrizing and alternating projectors.
+For any fixed Betti lattices on these possibly mixed systems,
+there is a finite extension $E/K$ in $\C$ stabilizing the
+corresponding $\ell$-adic lattices. We require the following
+measurements and transport over $E$ and over every further
+fixed finite extension of $E$.
+
+\emph{Local measurements.} Use the order, size, grading, product
+and arrow rules of \cite[\S1.1, pp.~5--6, and Lem.~5.1]{Wang},
+including the reading estimate for unequal cells on a primary
+group \cite[pp.~20--21]{Wang}.
+We require the isometric binary embedding, integral equivariance,
+nesting, marker and shifted interval rules of
+\cite[Lemmas~5.1, 5.5--5.6, Prop.~5.7]{Wang}, the fixed isogeny
+rule of \cite[\S5.8]{Wang}, and the single-jump auxiliary
+assignments of \cite[Prop.~1.4(1)]{Wang}. At each selected
+embedding the Hodge objects of the listed systems have cold
+negative and hot nonnegative residues.
+
+\emph{Compatibility with the binary grid.} At each selected
+embedding we require two compatibilities.
+\begin{enumerate}
+\item[(a)] For each listed system with Hodge flag $F$, let $D_k$
+be the diagonal weight change of Section~\ref{ss:oddinputs}
+and put $F_k=D_k^{-1}F$. The band object of
+\cite[\S5.8, pp.~36--37, and p.~48]{Wang}, also for mixed
+outputs, is the odd restriction of $D_k X(F_k,F_k)$.
+Here $X$ is the binary pad assignment of
+\cite[(12.2), \S12.5]{OpenAI-ZP}, with equal active and
+dormant flags and with conjugate flags in the second orientation.
+\item[(b)] On this same pad, for the listed and auxiliary flags,
+the ordinary ultrapower calculations of \cite[Cor.~12.4 and
+Lem.~12.5]{OpenAI-ZP} hold under their stated bounds in the
+order of limits of \cite[p.~5]{Wang}. The inner binary radius
+tends to infinity at fixed $k$. We take standard parts of
+normalized length differences and defects along the outer
+ultrafilter in $k$. Thus the meet formula holds in the binary
+order on which odd restriction acts.
+\end{enumerate}
+
+\emph{Transport.} Along any sequence $k\to\infty$, prescribe
+at each $k$ any two packets of embeddings of a common finite
+data field over $E$, all extending the given embedding of $E$.
+Require their smaller mass $\delta$ to satisfy
+$1+\log k=o(k^{1/2}\delta)$. Use bands of $O(\log k)$ digits
+at bounded positions. A wide band contains zero and resolves the
+shifted grid by \cite[Prop.~5.7]{Wang}. A short band is a cut
+of such a band. Prescribe either finite map $f$ with
+source object $X$ and target object $Y$ as follows.
+\begin{enumerate}
+\item Take a column from the unit on a short band into a system
+on a short band, or into a short cut of the residue on a fixed
+arithmetically stable saturated rational line, taking that
+residue first on a sufficiently wide band.
+\item Quotient a system on a wide band by an arithmetically
+stable subgroup. Take $f$ to be the restriction of the quotient
+map to a marked subgroup, with hot source and the quotient
+object as target.
+\end{enumerate}
+All finite instructions, including cuts, are transported in the
+arithmetic fibers. Denote direct image by a subscript $!$.
+For each such test we assume that embeddings and admissible
+measurement data can be selected in both packets for which
+\[
+  \operatorname{size}(Y),\qquad
+  \operatorname{size}\bigl([f,1]_!(X\times Y)\bigr)
+\]
+each have the same macroscopic value across the two packets.
+Here $[f,1](x,y)=f(x)+y$. Both comparisons use the same
+selections. This is a statement about the two sizes before
+evaluating any particular line or orbit.
+\end{definition}
+
+This is the mixed-output analogue of the measurement input in
+\cite[Prop.~1.4]{Wang}. Even a verification of
+\cite[Prop.~7.3]{Wang} for the tests stated there would not
+by itself give $(W_\ell)$, since Proposition~1.4 there treats
+pure outputs. We assume the measurement conclusions directly.
+Wang's proposed route to them involves mixed-label transport
+energy, simultaneous realization of the finite tests, and
+uniform concentration in the replica number after the cloud
+limit \cite[Prop.~5.8, Prop.~6.2, Lem.~7.1, Props.~7.2--7.3,
+App.~A]{Wang}. We do not claim those analytic estimates here.
+
+Throughout this section we assume $(W_\ell)$ at the odd prime
+under consideration and work with systems as in Definition~\ref{hyp:W}.
+Corollary~\ref{cor:two} is independent of this hypothesis.
+
+\begin{theorem}\label{thm:odd}
+Let $K\subset\mathbb C$ be a number field, and let
+\[
+ V=\bigoplus_i H^{r_i}(U_i)(b_i),\qquad
+ U_i/K\ \text{smooth affine},\qquad \dim U_i=r_i .
+\]
+Take arbitrary integral twists and include the separate Tate line as in Section~\ref{sec:setup}. For each odd prime
+$\ell$ satisfying $(W_\ell)$, in the Betti marking of the \'etale realization,
+\[
+ G_\ell(V)^\circ=\MT(V_B)_{\Ql}.
+\]
+The equality holds on the original mixed space.
+\end{theorem}
+
+We adapt the arithmetic tests of Wang \cite[Prop.~1.4, pp.~5--6]{Wang}
+to the mixed outputs of the geometric construction in
+\cite[Prop.~8.2, pp.~45--46]{OpenAI-M}. We give the changes explicitly.
+There are two issues concerning weights. A rational line known to be
+arithmetically stable need not yet be a Hodge substructure. An adapted
+frame for the line and the Hodge filtration may become ill-conditioned
+in the rescaled coordinates. Also the equations of the arithmetic group
+need not decompose into equations of separate weights. We handle the first
+issue on the original Hodge grid and the second by a single orbit test
+on all monomials of bounded degree.
+
+Here is where the pure argument changes. For the line rule
+of \cite[Prop.~1.4(1), Lem.~2.1]{Wang} we replace the scalar
+weight change by Lemma~\ref{lem:oddline}. This also replaces
+the bounded simultaneous frame in the subgroup calculation of
+\cite[Lem.~5.10]{Wang}. The integral maps still have bounded
+shears, as checked below. Finally, in place of the weight
+decomposition of the ideal in \cite[proof of Thm.~1.2,
+pp.~9--10]{Wang}, Lemma~\ref{lem:oddorbit} will apply directly
+to the full polynomial representation.
+
+\subsection{Fixed inputs and finite tests}\label{ss:oddinputs}
+
+All systems, ranks and tensor degrees in any one test are fixed.
+The bottom $d$ digits of a band correspond to the wire subgroup
+killed by $\ell^d$. For the dyadic lattice operations on labels see
+\cite[Prop.~D.11, p.~110]{OpenAI-ADC}. The size, grading,
+anchor and arrow rules below at $\ell$ are those of
+\cite[\S1.1, pp.~5--6, \S3, pp.~10--11, and Lem.~5.1, p.~16]{Wang}
+under $(W_\ell)$.
+
+\begin{itemize}
+\item Size increases strictly in the macroscopic order, is additive
+on products, and is conserved under grading by a subgroup and its
+quotient. Cold and hot are the least and greatest objects.
+Residues on subquotients are transitive.
+A wire subgroup is a label quotient, so its residue preserves meets.
+\item A group map $f$ is an arrow from $X$ to $Y$ precisely when
+the direct image of $X\times Y$ by $(x,y)\mapsto f(x)+y$ has the
+same size as $Y$. Arrows compose, add and subtract. Maps from cold
+or to hot are arrows. To check a map out of a quotient one can
+precompose with the quotient, and for a map into a subgroup one can
+postcompose with the inclusion. A surjection from hot forces a hot
+target if it is an arrow. An injective arrow into cold forces a cold
+source.
+\end{itemize}
+
+Use a rational basis adapted to $W_\bullet$, the increasing weight
+filtration. Order the basis by weights and let $D_k$ be diagonal,
+with entry $\ell^{d_j}$ on a basis column of weight $j$, where
+$d_j$ is the nearest integer to $-(j/2)\log_\ell k$. Thus
+$\ell^{d_j}\asymp k^{-j/2}$. In the moving coordinates a vector
+$v$ has coordinates $D_k^{-1}v$ and the Hodge flag $F$ becomes
+$D_k^{-1}F$. In particular the entry of a map from weight $m$ to
+weight $j$ acquires a factor
+\begin{equation}\label{eq:oddscale}
+ \ell^{d_m-d_j}\asymp k^{(j-m)/2}.
+\end{equation}
+Here the weights index an adapted basis, without giving a Hodge
+splitting. Fixed adapted changes preserving the weight filtration
+and their inverses are bounded in these coordinates. We may change
+to a commensurable lattice and take a finite extension to ensure
+stability. Indeed, open subgroups have finite index and preserve
+the connected algebraic closure. Clearing fixed denominators in
+both directions costs bounded kernels and cokernels on all the
+bands, hence vanishing normalized size
+\cite[p.~11, \S5.8]{Wang}.
+
+An object has \emph{standard profile} if its negative residue
+is cold and its nonnegative residue is hot. This property for
+the listed systems is part of Definition~\ref{hyp:W}.
+No splitting at zero is asserted. An integral map respecting the flags gives
+an arrow when its shear and inverse are bounded in the moving
+coordinates. We also use auxiliary objects with just one filtration
+jump. At jump zero and weight $m$ the object is the
+\emph{marker} at $m/2$: it reads the label digits above this threshold,
+up to vanishing normalized distance. An auxiliary object of weight
+zero with a fixed single jump is cold on a sufficiently far left
+band. For the marker, bounded rounding of digit endpoints is harmless.
+These are the flag and marker conventions of
+\cite[Prop.~1.4(1), Prop.~5.7 and \S5.8]{Wang}.
+
+\begin{lemma}[Bounded shears under $(W_\ell)$]\label{lem:oddshear}
+Consider two fixed-rank filtered spaces $Y,Z$ with the above
+weight scales. Use the same sufficiently wide band for both.
+Let $f_k:\Lambda_Y\to\Lambda_Z$ be integral in the fixed lattice
+coordinates and carry each filtration step into the corresponding
+step. Suppose
+\[
+ \sup_k\|D_{Z,k}^{-1}f_kD_{Y,k}\|<\infty .
+\]
+Then $f_k$ gives an arrow of the assigned objects. In particular
+this holds for any fixed filtered map preserving weights.
+It also holds for entries of size $k^{o(1)}$ if every nonzero
+entry goes from weight $i$ to a weight $j\le i-2$.
+\end{lemma}
+\begin{proof}
+This is the map calculation in \cite[Lem.~5.10, p.~33 and
+proof of Prop.~7.3, p.~48]{Wang}, with separate source and
+target scales. Write $B_k=D_{Z,k}^{-1}f_kD_{Y,k}$. In moving
+coordinates the shear and its inverse have matrices
+\[
+ \begin{pmatrix}1&0\\ \pm B_k&1\end{pmatrix},
+ \qquad\text{of norm at most }1+\|B_k\|.
+\]
+They preserve the direct sum flag and its conjugate. By the
+bounded-frame rule they fix the product assignment in the
+limiting order. Returning to the lattice coordinates conjugates
+the shear back to an integral unimodular matrix, acting on
+labels by inverse transpose. Restriction to the common band is
+equivariant even for matrices chosen separately at each $k$
+\cite[Lem.~5.5, p.~27]{Wang}. This is the shear characterization
+of the arrow. For a fixed weight-preserving map apply
+\eqref{eq:oddscale} with $j\le i$. In the last case each entry
+of $B_k$ is bounded by $O(k^{-1+o(1)})$ and the ranks are fixed.
+\end{proof}
+
+\subsection{A line in a mixed Hodge structure}
+
+For example, take an extension of $\Q(0)$ by $\Q(1)$ with
+rational basis $e,f$, where $f$ spans $W_{-2}$ and
+$F^0=\C(e+\tau f)$ for $\tau\notin\Q$. In the moving
+coordinates $D_k^{-1}F^0=\C(e+\ell^{-d_{-2}}\tau f)$.
+Its angle with $\C e$ is of order $k^{-1}$. Hence there is
+no uniformly bounded common frame with bounded inverse for
+this flag and the line $\Q e$. The next calculation must work
+before we know whether a given rational line is Hodge.
+
+\begin{lemma}[Residue on a line under $(W_\ell)$]\label{lem:oddline}
+For a nonzero rational vector $v$ in the mixed Hodge structure
+$V_B$ of a listed system put
+\[
+ a=\min\{j:v\in W_jV_B\},\qquad
+ b=\max\{j:v\in F^j V_{\mathbb C}\}.
+\]
+Include $V(b)$ in the list and put $m=a-2b$. On a sufficiently wide band the
+residue of the Hodge object on the saturated line of the twisted
+vector is the marker at $m/2$. This local evaluation requires
+no arithmetic stability of the line.
+\end{lemma}
+
+\begin{proof}
+Use a rational weight-adapted basis of the twisted space having the
+chosen line $L$ as one coordinate of weight $m$. Take the
+commensurable lattice spanned by this basis, using the fixed
+isogeny rule above. A primitive vector in the original lattice
+could have nonprimitive image on its top weight grade.
+Choose the grid range $[-P,P]$
+strictly enclosing all the filtration jumps in use. Write
+$F_k=D_k^{-1}F$ for the moving flag of the twisted space and $J$
+for the auxiliary flag equal to the full space through $-P$, to
+$L_{\mathbb C}$ from $-P+1$ through $P$, and to zero above $P$.
+
+\emph{First compute the meet on the original grid.}
+The grid in \cite[\S12.1, pp.~80--81]{OpenAI-ZP} and that in
+\cite[Prop.~5.7, Thm.~5.9, pp.~28--29, 33]{Wang} are the binary
+grid of \cite[Thm.~G.9 and Cor.~G.11, pp.~172--174]{OpenAI-ADC}.
+By grid compatibility~(b) in Definition~\ref{hyp:W}
+we can work in the ordinary ultrapower of \cite[\S\S12.1--12.2,
+pp.~78--81]{OpenAI-ZP} with $N=1$ and fixed rank.
+Use the full assignment $X(F_k,F_k)$ of
+\cite[Lem.~12.2 and (12.2), pp.~86, 90--91]{OpenAI-ZP}.
+By the active and dormant decomposition, using the same flag
+in both slots recovers the unsplit assignment independently of
+the continuity cut. The two orientations still use $F_k$ and
+its complex conjugate.
+
+A fixed simultaneous basis for $F$ and $J$ becomes a common
+frame for $F_k$ and $J$ on applying $D_k^{-1}$, since $D_k$
+preserves the coordinate line. Write $C_k$ for this common frame.
+Since the basis is fixed and the weights are bounded, there is
+one constant $c$ independent of all measurement parameters such
+that $\|C_k\|,\|C_k^{-1}\|\le k^c$ for all large $k$.
+The inner completion at fixed $k$ precedes the calculation
+\begin{equation}\label{eq:oddmeet}
+ X(F_k,F_k)\wedge X(J,J)
+   = X(F_k\cap J,F_k\cap J)
+\end{equation}
+by \cite[Cor.~12.4 and Lem.~12.5, pp.~90--92]{OpenAI-ZP}.
+Indeed the dormant bound is polynomial, and a polynomial
+also satisfies the active bound $t^{-O(1)}$ at any admissible
+positive continuity cut, where $t=\exp(-k^\beta)$.
+More explicitly, in the full-band convention of
+\cite[pp.~78--80]{OpenAI-ZP}, at each fixed $k$ take the
+inner radius to infinity on the finite list of localized
+objects and their transforms. The localization errors with
+fixed-$k$ constants disappear in this limit. No radius or common
+frame enters the arithmetic matrices. For the outer comparison
+the contraction by $k^{-c}$ bounds each matrix by one, and
+$\log(k^c)=c\log k=k^{o(1)}$, so Corollary~12.4 applies to
+this \emph{sequence} of contractions. Also $c\log k=o(k^\beta)$.
+These are uniform growth bounds, as required by the order of
+limits in \cite[p.~5]{Wang}. Equation~\eqref{eq:oddmeet}
+is an identity in macroscopic order.
+The point of Corollary~12.4 is that, for $A$ the bottom of
+the assignment interval, $A\vee k^{-c}x=x$ throughout it for
+each fixed $c>0$. This permits the common-frame calculation in
+the limiting lattice even when the angle between the line and a
+flag step tends to zero as a power of $k$. It does not authorize
+an unbounded shear in a finite arrow test.
+
+\emph{Then restrict to odd labels.}
+Apply the same real diagonal frame change back to all terms
+of \eqref{eq:oddmeet}. This order isomorphism carries the full
+assignment interval to the shifted product interval. Both real
+copies of each coordinate have the same shift. Since
+$|d_j|=O(\log k)$, the resolution result
+\cite[Prop.~5.7, pp.~28--29]{Wang} applies on a common sufficiently
+large band and preserves all interval operations. In particular
+the odd restriction of \eqref{eq:oddmeet} is again a meet.
+By grid compatibility~(a) in Definition~\ref{hyp:W}
+the first operand now gives the Hodge object on this band.
+We grade on the line \emph{after} restriction, so we need no interchange of
+grading on the pad with restriction using the tail assertions
+of \cite[Lem.~12.7 and pp.~94--95]{OpenAI-ZP}.
+
+Take the residue on the line coordinate. It is a wire subgroup,
+hence a quotient on labels, and preserves meets. The auxiliary
+assignment has the top value of the shifted interval on this
+coordinate. Thus the left side has the same line residue as the
+original Hodge object. On the right the flag splits as the induced
+flag on the line and the bottom flag on the remaining coordinates.
+This is the coordinate calculation of
+\cite[pp.~94--95]{OpenAI-ZP} and \cite[p.~48]{Wang}. The induced
+jump is zero, so the assignment on the line before the weight
+shift is the index-zero node, the product of two real markers.
+The wire factor $\ell^{d_m}$ acts on labels by $\ell^{-d_m}$.
+Consequently the threshold is
+\[
+ -d_m\log\ell/\log k\longrightarrow m/2 .
+\]
+Without twisting, the same meet gives the node of indices
+$(b,b)$ shifted by the original weight $a$.
+Now take any needed narrower cuts by nesting
+\cite[Lem.~5.5, Prop.~5.7, pp.~27--29]{Wang}.
+\end{proof}
+
+\subsection{Arithmetic comparison on mixed outputs}
+
+\begin{lemma}[Arithmetic tests on mixed outputs under $(W_\ell)$]\label{lem:oddtransport}
+For either test of Definition~\ref{hyp:W}, the arrow condition
+has the same truth value at the two selections. For a stable
+line with its induced jump twisted to zero, the target cut in
+the first test is the corresponding cut of the marker at
+$m/2$ of Lemma~\ref{lem:oddline}.
+\end{lemma}
+\begin{proof}
+By the arrow criterion the condition at either selection is
+\[
+ \operatorname{size}\bigl([f,1]_!(X\times Y)\bigr)
+    =\operatorname{size}(Y).
+\]
+The two comparisons in $(W_\ell)$ thus transfer the condition.
+The target identification follows independently at each
+selection from Lemma~\ref{lem:oddline} and nesting.
+Only the finite map of the cut bands is transported.
+Neither the auxiliary flag $J$ nor a simultaneous frame
+has to be transported.
+
+For clarity, a stable saturated line gives an arithmetic
+subgroup on the wide band by intersection with the lattice
+before reduction. Both further cuts are characteristic there.
+For cuts of $2s$ digits a column in the cut coordinates is
+therefore specified modulo $\ell^{2s}$. In the second test
+the quotient is already defined over $E$ once its kernel is
+stable, so only the subgroup in the source has to be marked.
+In either case the fixed list and field are chosen before the
+varying marks. Taking every lift of the packets under additional
+field extensions preserves their masses.
+\end{proof}
+
+\subsection{Stable lines and Hodge vectors}
+
+\begin{lemma}[Stable lines and Hodge vectors under $(W_\ell)$]\label{lem:oddstable}
+Every rational Betti line stable over $\Ql$ under a finite-index
+open arithmetic subgroup is a Hodge substructure. Every rational
+Hodge vector is fixed at $\ell$ over a finite extension.
+\end{lemma}
+
+\begin{proof}
+We spell out the short-band argument of
+\cite[Lem.~2.1, p.~7]{Wang} and
+\cite[Thm.~15.3, pp.~136--137]{OpenAI-ZP}.
+First take the stable line, twisted as in Lemma~\ref{lem:oddline},
+and write $v$ for its primitive twisted generator. Enlarge the field $E$ of Definition~\ref{hyp:W}
+so the lattice is stable, the line is stable, and the arithmetic
+image is trivial modulo $\ell$. If $g$ moves $v$, then
+\[
+ (g^\ell-1)v=\ell B(g)(g-1)v,\qquad
+ B(g)=\ell^{-1}\sum_{i=0}^{\ell-1}g^i\equiv 1\pmod\ell .
+\]
+Indeed expand $g=1+\ell C$ and use that $\ell$ is odd.
+Successive $\ell$-th powers therefore attain every sufficiently
+large valuation of the difference.
+
+Put $s=\lfloor\varepsilon\log_\ell k\rfloor$, with
+$0<2n\varepsilon<1/2$ for ambient rank $n$, and
+$h$ the nearest integer to $(m/2)\log_\ell k$.
+The column sending $\ell^{-s}u$ to $\ell^{-h-s}u v$ identifies
+the unit band $[-s,s)$ with the line band $[h-s,h+s)$ as
+objects in the limiting order, by Lemma~\ref{lem:oddline} and the
+marker calculation. In particular it gives an arrow.
+This map between shifted cuts uses the marker identification,
+not a bound for multiplication by $\ell^{-h}$ on the whole lattice.
+The wide line and both cuts are stable, so only $v\bmod\ell^{2s}$
+needs marking. Take the packets for this mark and its translate
+by a power with difference of valuation $s$. Each has mass at least
+$[E:\Q]^{-1}\ell^{-2ns}$, sufficient for
+Lemma~\ref{lem:oddtransport}. The transferred column is an arrow
+at the second selection, and the original column is one there too
+by the same local calculation. Their difference kills the lower
+half and induces an injection from the hot upper half into the
+cold lower half of the target. The source has size
+$2\varepsilon>0$, a contradiction.
+
+Thus the twisted vector is fixed. Its nonzero image in $\Gr_m^W$
+is fixed as well, since the Betti--\'etale identification respects
+$W$ (Section~\ref{sec:setup}). The weight spectral sequence for
+a smooth compactification with simple normal crossings boundary
+expresses this grade as a subquotient of twists of smooth projective
+cohomology of weight $m$. Choose a common good place away from $\ell$
+with residue cardinality $q$. All geometric Frobenius eigenvalues on
+that grade have absolute value $q^{m/2}$ by smooth proper base
+change and \cite[Thm.~1.6 and Lem.~1.7, p.~276]{Deligne74}. The eigenvalue one forces $m=0$.
+The twisted vector itself already belongs to $F^0$ by the
+choice of $b$. It now belongs to $W_0\cap F^0$ and defines a
+morphism from the unit.
+
+For a rational Hodge vector first clear denominators. Fixing a
+nonzero integral multiple fixes the original vector. Take the
+integral column from the unit to the ambient object on $[-s,s)$.
+It respects the flags and maps weight zero to weights at most zero.
+Apply Lemma~\ref{lem:oddshear} before the cuts. The same
+subtraction uses the cold lower residue of the ambient space,
+without any initial stability of the line.
+\end{proof}
+
+\subsection{Descent of an orbit span}
+
+\begin{lemma}[Orbit span under $(W_\ell)$]\label{lem:oddorbit}
+Let $Y$ be a finite direct sum of positive tensor constructions
+as above, with arbitrary Tate twists. For an arithmetic image
+$\Gamma$ with connected Zariski closure on $Y$, and a rational
+row $e\in Y_B^\vee$, the $\Ql$-span of the orbit of $e$ in the
+dual is defined over $\Q$.
+\end{lemma}
+
+\begin{proof}
+We give the mixed version of \cite[Lem.~2.3, pp.~8--9]{Wang}.
+We can shrink to any open subgroup since the closure is connected.
+Twist $Y$ so its weights lie in $[2,w]$ and its Hodge indices in
+$[0,p]$. The extra arithmetic scalar is a unit and does not affect
+the annihilator or stability of any subgroup under discussion.
+Work over the fixed comparison field of Definition~\ref{hyp:W}.
+Let $\Lambda$ be a fixed weight-adapted lattice of rank $n$,
+and $C\subset \ker e_{\Ql}$ the annihilator of the orbit span.
+It is the largest stable subspace of $\ker e_{\Ql}$. We may
+assume $C\ne0$ and $e\ne0$.
+
+Write $U[h]=\ell^{-h}(U\cap\Lambda_\ell)/(U\cap\Lambda_\ell)$
+for a local subspace $U$, extending rational subspaces to $\Ql$.
+Use the elementary short-relations result
+\cite[Prop.~2.2, pp.~7--8]{Wang}. Along a sequence $m\to\infty$
+we have rational $D=D_m\subset\ker e$ of constant dimension,
+adapted unimodular bases of size $\ell^{o(m)}$ in both directions,
+integers $0\le j=o(m)$ and a fixed $\epsilon>0$ such that
+\[
+ \Delta=C[m-j]\subset D[m],\qquad
+ 0\ne a\in(D\cap\Lambda)^\vee,\quad a(\Delta)=0
+       \ \Longrightarrow\ \|a\|_\infty>\ell^{\epsilon m}.
+\]
+Use the adapted coordinates for the norm and values in $\Ql/\Zl$.
+These bases are adapted to $D$, with no weight compatibility required.
+In particular $\Delta$ is stable. If $D_{\Ql}$ is stable it equals
+$C$: maximality gives one inclusion and reduction on elements
+killed by $\ell$ gives $\dim D\ge\dim C$.
+
+Suppose stability fails throughout a subsequence. Let $t$ be the
+minimum valuation of an entry of the block from $D$ to the quotient
+among elements of $\Gamma$, and take $g$ attaining it. Then $D[t]$
+is stable. If $t>m$, replace $m$ by $t$ and $\Delta$ by $D[t]$
+for the test alone. The row bound then holds with exponent $1/2$
+and the basis sizes remain subpower. Thus we may take $t\le m$.
+Set
+\[
+ k=\lceil\ell^{m\nu}\rceil,\qquad
+ s=\lceil\tau\log_\ell k\rceil,\qquad
+ 0<\tau<1/(4n^2),\qquad R=D[t+s].
+\]
+The orbit of $R$ has size at most $\ell^{n^2s}$. Indeed, for
+$t>0$ every translate has a basis mapping under multiplication by
+$\ell^s$ to a prescribed basis of $D[t]$, with at most
+$\ell^{ns}$ choices per column. For $t=0$ count all frames.
+Since $n^2\tau<1/2$, the packets for $R$ and $gR$ meet the
+mass condition in Definition~\ref{hyp:W}.
+
+Use a large band with left position $-B$ such that the auxiliary
+weight-zero object of single index $p$ is cold throughout
+$[-B,-B+1]$. Take $\nu>0$ so small that
+$\nu(B+(w+2)/2)<\epsilon/2$, then the right endpoint sufficiently
+large that the number $h$ of digits is at least $m$ and $t+s$,
+and the band resolves the marker at $(w+2)/2$. Identify the
+wire with $Y[h]$ by a common shift, so a subgroup of depth $u$
+occupies the bottom $u$ digits. Use two copies throughout.
+For the object $X$ of $Y$, and $q$ the quotient by $\Delta$,
+test $q|_R$ from hot to $q_!X$.
+
+At the translated packet a coordinate row of the adapted basis
+annihilating $D$ carries $gR$ onto the bottom $s$ digits in
+each copy: use the row containing an entry of minimum valuation.
+It respects the filtration to the auxiliary single-index target,
+since $F^{p+1}Y=0$. Its entries in the fixed lattice basis are
+$\ell^{o(m)}=k^{o(1)}$. Every source weight is at least two
+and the target weight is zero. Thus Lemma~\ref{lem:oddshear}
+gives moving norm at most $k^{-1+o(1)}$. The row therefore
+defines an arrow and factors through $q$. The tested arrow would
+give a surjection from hot onto a cold residue of positive hot
+size $2\tau$, which is impossible.
+
+At the original packet use on $D[h]$ the product marker $J$
+of weight $w+2$ and index zero in the adapted basis.
+Its inclusion into $X$ respects both flags since $F^0Y=Y_\C$.
+The basis columns are of size $k^{o(1)}$, and the target
+weights are at most $w$. Lemma~\ref{lem:oddshear} gives the
+same bound $k^{-1+o(1)}$ on the moving norm as for the row.
+Both required shears and inverses are therefore bounded.
+The adapted coordinates here specify \emph{only} the columns of
+the inclusion and the outgoing row. No change of the entire Hodge
+object by a varying adapted basis is needed.
+
+It remains to check that $J/\Delta$ is hot. We include the
+entropy argument of \cite[p.~9]{Wang}. On the label group
+$A=(\Z/\ell^h)^{2\dim D}$ put $G=\Delta^\perp$. Its nonzero
+elements have periodic sup norm greater than $\ell^{m\epsilon}$
+by the row bound, using a nonzero row on one copy.
+The marker reads boxes of side
+$L=k^{B+(w+2)/2+o(1)}$. Thus the separation in $G$ exceeds
+$10L$ for large $m$. In $A/G$ choose a maximal $L$-separated
+net and partition by nearest center. Lift the centers to $A$,
+choosing the section of each cell within $L$ of its lifted
+center. Each cell contains a ball of radius $L/3$ and is
+contained in one of radius $L$. These balls lift isometrically
+at the needed scale. The reading of the cell and the full
+$G$-coordinate in this section has fibers of size comparable
+to $L^{2\dim D}$, each meeting boundedly many marker boxes.
+For the uniform label, the two readings thus have entropies
+differing by $O(1)$, and the conditional entropy of the box
+given the new reading is $O(1)$. The reverse conditional entropy
+is then $O(1)$ as well. The nearest-center cells can have
+different cardinalities. Since $A$ is an $\ell$-group, the
+unequal-cell estimate of \cite[Eq.~(1), p.~5, and
+\emph{Unequal cells on a primary group}, pp.~20--21]{Wang}
+applies. The normalized distance is $O((\log k)^{-1/2})$.
+Grading in the chosen section is nonexpansive,
+and the new reading has hot factor on $G$, which corresponds
+to the wire quotient by $\Delta$. This proves the claim.
+
+Now send $R$ into $D[h]/\Delta$ by inclusion followed by
+projection. This is an arrow because its target is hot, and
+the map from that quotient to $q_!X$ is an arrow by the
+filtered inclusion of the marker and the quotient property.
+The composite is $q|_R$. Its truth at the original packet and
+failure at the translated packet contradict Lemma~\ref{lem:oddtransport}.
+This proves stability along the required subsequence, hence
+rationality of $C$ and of its annihilator.
+\end{proof}
+
+\subsection{The equations of the mixed group}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+Include the Tate line. Pass to a finite extension giving connected
+arithmetic closure $H$. On the product of the general linear
+groups of the summands, take the space $P_d$ of polynomials
+in all the block entries of total degree at most $d$, with
+right translations $(gP)(X)=P(Xg)$. Each row affords the standard
+representation on its coefficient columns. Thus $P_d$ embeds by
+symmetrization into a sum of positive tensor powers, including
+degree zero. It has the corresponding compatible direct-summand
+presentation in every realization.
+
+Apply Lemma~\ref{lem:oddorbit} to evaluation at the identity
+in $P_d^\vee$. The annihilator of its orbit span is exactly
+the degree-$\le d$ equation space of $H$, by density.
+In particular the latter space is the extension of a rational
+subspace $I_d\subset P_d$. Take $d$ sufficiently large for these
+equations to cut out $H$ inside the product of general linear
+groups, clearing determinant denominators. If $I_d$ is nonzero,
+its top exterior line has stabilizer $H$ after extension to
+$\Ql$: preserving the line preserves the space, and evaluation
+of the translated equations at the identity gives membership
+in $H$. The converse is right invariance of the ideal.
+The line lies in a positive tensor construction by alternation.
+Lemma~\ref{lem:oddstable} makes it a Hodge line of some type
+$(p,p)$. Twisting by $\Q(p)$ gives a Hodge vector fixed by
+the joint group with the Tate line. Untwisting shows that
+$\MT(V_B)$ preserves the line, giving $\MT(V_B)_{\Ql}\subset H$.
+When $I_d=0$ that inclusion is automatic.
+
+Conversely, the joint Mumford--Tate group with the Tate line is
+the pointwise stabilizer of Hodge vectors in a finite list of
+positive tensor constructions with twists
+\cite[Lem.~6.1, p.~17]{OpenAI-ZP}.
+Lemma~\ref{lem:oddstable} fixes a basis of each such space on
+passing to one further finite extension. Connectedness leaves
+$H$ unchanged, so $H\subset\MT(V_B)_{\Ql}$. This argument
+tests the equations across all weights together and therefore
+retains the action on extensions.
+\end{proof}
+
+\begin{corollary}\label{cor:oddNF}
+Theorem~\ref{thm:A} holds for every mixed Nori motive over a
+number field at every odd prime $\ell$ satisfying $(W_\ell)$.
+\end{corollary}
+\begin{proof}
+By \cite[Lem.~4.1, pp.~7--8]{LL} any such motive is a subquotient
+of a finite direct sum of Tate twists of smooth affine top cohomologies.
+Apply Theorem~\ref{thm:odd} to their direct sum with the Tate line.
+The two connected groups project onto those of the subquotient
+by Lemma~\ref{lem:reductions}. No section of a mixed quotient
+is needed.
+\end{proof}
+
+In particular the number field and list in this corollary
+may be chosen after $\ell$. In Section~\ref{mz:sec:fg} they
+will be the residue field $k(s)\subset\C$ and the specialized
+sum $M_s$ at the point $s$ of Lemma~\ref{mz:lem:hilbert}.
+
+\section{Notation and two elementary facts}\label{mz:sec:conv}
+
+We keep the notation of Section~\ref{sec:intro} and Section~\ref{sec:setup}, and add only abbreviations. We write $M_B=H_B(M)$,
+$M_\dR=H_{dR}(M)$, $M_\ell=H_\ell(M)$ and $G_K=\GK$, and $c\colon M_B\otimes\CC\to M_\dR\otimes_K\CC$ and
+$\mathrm{comp}_\ell\colon M_B\otimes\QQ_\ell\to M_\ell$ for the comparison isomorphisms of Section~\ref{sec:setup}; both respect $W$, and
+$c$ carries $F$ to $F$. We write $T$ for a tensor construction $M^{\otimes a}\otimes(M^\vee)^{\otimes b}\otimes\QQ(n)$ of $M$ and
+$\Hdg(T)$ for its space of Hodge classes (\S\ref{ss:MT}). Via $\mathrm{comp}_\ell$ we regard $\rho_\ell\times\chi_\ell$, with $\chi_\ell$
+the cyclotomic character, as taking values in $(\GL(M_B)\times\GG_m)(\QQ_\ell)$, and $G_\ell(M)^\circ$ is the identity component of
+$G_\ell(M)$. Covered and fully covered primes are as in Section~\ref{sec:intro}. Every statement below at $\ell=2$ is unconditional,
+and so is every de Rham statement.
+
+\begin{theorem}[Core, number fields]\label{mz:thm:core}
+If $K$ is a number field, then $G_\ell(M)^\circ=\MT(M)\otimes\QQ_\ell$ for every $M\in\MM(K)$ and every covered prime $\ell$.
+\end{theorem}
+For $\ell=2$ this is Corollary~\ref{cor:two}, from \cite[Theorem~15.3]{OpenAI-ZP} and \cite[Lemma~4.1]{LL}; it is unconditional. For
+odd $\ell$ it is Corollary~\ref{cor:oddNF} of Section~\ref{sec:core}, under $(W_\ell)$. Section~\ref{mz:sec:fg} extends the statement to finitely generated $K$. The statements
+below are written over a finitely generated field $K$ and use the extended version (Theorem~\ref{thm:A}).
+
+We use two elementary facts repeatedly.
+\begin{lemma}\label{mz:lem:inject}
+Let $V$ be a graded-polarizable mixed Hodge structure. The projection $\Hdg(V)\to\Hdg(\gr^W_0V)$ is injective. In particular
+$\Hdg(V)=0$ when $W_{-1}V=V$.
+\end{lemma}
+\begin{proof}
+A Hodge class is a morphism $\QQ(0)\to V$. Morphisms of mixed Hodge structures are strict for $W$. A morphism from the pure weight-zero
+object $\QQ(0)$ whose image lies in $W_{-1}V$ is therefore zero.
+\end{proof}
+
+\begin{lemma}\label{mz:lem:invariants}
+Let $M\in\MM(K)$ and assume $G_\ell(M)^\circ=\MT(M)\otimes\QQ_\ell$. For every tensor construction $T$ of $M$,
+\[
+(T_B\otimes\QQ_\ell)^{G_\ell(M)^\circ}=\Hdg(T)\otimes\QQ_\ell .
+\]
+\end{lemma}
+\begin{proof}
+The invariants of $\MT(M)$ on $T_B$ form a sub-Hodge structure on which $\MT(M)$ acts trivially. That sub-Hodge structure is therefore a
+sum of copies of $\QQ(0)$, i.e.\ it equals $\Hdg(T)$. Taking invariants commutes with the flat extension $\QQ\to\QQ_\ell$.
+\end{proof}
+
+\section{Finitely generated fields}\label{mz:sec:fg}
+
+In this section we prove Theorem~\ref{thm:A} for finitely generated $K$: $G_\ell(M)^\circ=\MT(M)\otimes\QQ_\ell$ for every
+$M\in\MM(K)$ and every covered prime $\ell$. At $\ell=2$ the proof is unconditional. For odd $\ell$, $(W_\ell)$ enters only
+through Theorem~\ref{mz:thm:core} at one closed point; Proposition~\ref{mz:prop:H} uses only $\ell=2$.
+
+The proof combines Theorem~\ref{mz:thm:core} at a well-chosen closed point with three standard tools and one descent statement,
+Proposition~\ref{mz:prop:H}.
+
+\subsection{Spreading out}\label{mz:subsec:spread}
+Let $k$ be the algebraic closure of $\QQ$ in $K$; it is a number field. Choose a smooth geometrically connected $k$-variety $S$ with
+function field $K$. The embedding $K\subset\CC$ is a point $x\in S(\CC)$ that lies on no proper closed subvariety of $S$ defined over
+$\overline\QQ$. We call such a point \emph{$\overline\QQ$-generic}.
+
+\emph{Reduction to geometric generators.} We use only \cite[Lemma~4.1, pp.~7--8]{LL}, which is structural; it does not depend on the
+hypotheses under which \cite{LL} states its arithmetic results. By that lemma, $M$ is a subquotient of
+$M_0=\bigoplus_iH^{r_i}(A_i)(b_i)\oplus\QQ(1)$, with $A_i/K$ smooth affine of dimension $r_i$. By Lemma~\ref{lem:reductions}(2),
+Theorem~\ref{thm:A} for $M_0$ implies it for $M$. For Theorem~\ref{thm:B}, Lemma~\ref{lem:absquot} below reduces in the same
+way to Hodge classes of objects of the form $M_0$. So in \S\ref{mz:sec:fg} and \S\ref{mz:subsec:absred} we assume $M=M_0$. Then no
+morphism of motives has to be spread: everything below is geometric.
+
+After shrinking $S$ and a finite extension of $k$ (which changes neither $G_\ell(M)^\circ$, $\MT(M)$, nor the Betti, de Rham and $\ell$-adic
+spaces), each $A_i$ spreads to a smooth affine family $f_i\colon\mathcal A_i\to S$ of relative dimension $r_i$, with a smooth projective relative
+compactification and relative simple normal crossings boundary. Let $\mathbb A=\bigoplus_iR^{r_i}f_{i*}\QQ(b_i)$, the ambient generator
+sum of Proposition~\ref{mz:prop:H} (called $\mathbb V$ there), and $\mathbb V=\mathbb A\oplus\QQ(1)$. We obtain:
+\begin{itemize}
+\item an admissible graded-polarizable variation of mixed Hodge structure $\mathbb V$ on $S(\CC)$, of geometric origin, with $\mathbb V_x=M_B$;
+\item for each $\ell$, a lisse $\QQ_\ell$-sheaf $\mathbb V_\ell$ on $S$ with weight filtration, whose generic fibre is $M_\ell$, compatible
+with $\mathbb V$ under Artin comparison;
+\item for each closed point $s\in S$, the object $M_s=\bigoplus_iH^{r_i}(\mathcal A_{i,s})(b_i)\oplus\QQ(1)$ of $\MM(k(s))$, with
+$M_{s,B}=\mathbb V_s$ (for an embedding $k(s)\subset\CC$ lying over $s$) and $M_{s,\ell}=\mathbb V_{\ell,\bar s}$.
+\end{itemize}
+Tensor constructions $\mathbb T$ of $\mathbb V$ are formed in variations and lisse sheaves; they are the setting of
+Proposition~\ref{mz:prop:H}. A path $\gamma$ in $S(\CC)$ from $x$ to $s$ identifies $\mathbb V_x$ with $\mathbb V_s$. The induced \'etale
+path identifies the $\ell$-adic fibres compatibly with comparison. Through these identifications we compare groups defined at $x$ and at
+$s$ inside $\GL(M_B)\times\GG_m$. All shrinkings of $S$ are made before any closed point $s$ is chosen.
+
+Since $G_K\to\pi_1^{\et}(S)$ is surjective, $G_\ell(M)$ is the Zariski closure of the image of $\pi_1^{\et}(S)$. The decomposition
+group of a closed point $s$ maps to $G_\ell(M_s)$.
+
+\subsection{Three tools}
+\begin{lemma}[Hilbert irreducibility]\label{mz:lem:hilbert}
+Write $\rho=\rho_\ell\times\chi_\ell$. For each prime $\ell$ there is a closed point $s\in S$ with $\rho(D_s)=\rho(\pi_1^{\et}(S))$. In
+particular $G_\ell(M_s)=G_\ell(M)$.
+\end{lemma}
+\begin{proof}
+After choosing a stable lattice, the image $\Gamma=\rho(\pi_1^{\et}(S))$, which includes the cyclotomic factor, is a closed subgroup
+of $\GL_n(\ZZ_\ell)\times\ZZ_\ell^\times\subset\GL_{n+1}(\ZZ_\ell)$. Let $\Gamma_1$ be its intersection with the kernel of reduction
+modulo $\ell^2$; it is an open normal pro-$\ell$ subgroup. Since $\GL_{n+1}(\ZZ_\ell)$ has finite rank, $\Gamma_1$ is topologically
+finitely generated, so its Frattini subgroup $\Gamma':=\Phi(\Gamma_1)$ is open \cite[Ch.~1, 3, 5]{DDMS}; it is normal in $\Gamma$, being
+characteristic in $\Gamma_1$. If $\Delta\subset\Gamma$ is closed and $\Delta\Gamma'=\Gamma$, then $(\Delta\cap\Gamma_1)\Phi(\Gamma_1)=\Gamma_1$,
+so $\Delta\cap\Gamma_1=\Gamma_1$ by the Frattini property of pro-$\ell$ groups \cite[Ch.~1]{DDMS}, and then $\Delta=\Gamma$. (Compare
+\cite[Lemma~12.1]{Wang}, which treats several primes at once.) So every closed subgroup of $\Gamma$ surjecting onto $\Gamma/\Gamma'$ is all
+of $\Gamma$. Let $S_1\to S$ be the finite \'etale Galois cover with group $\Gamma/\Gamma'$. By Noether normalization and generic \'etaleness
+in characteristic~$0$ there are a dense open $S^\circ\subset S$, an open $U\subset\mathbb A^d_k$ and a finite \'etale surjective morphism
+$\pi\colon S^\circ\to U$. Let $\widetilde S\to U$ be a Galois closure of the finite \'etale cover $S_1\times_SS^\circ\to U$, with group
+$\widetilde G\supset H=\Gal(\widetilde S/S^\circ)$. It is connected, but it may contain a constant-field extension of $k$; Hilbert
+irreducibility over the number field $k$ applies to the Galois extension $k(\widetilde S)/k(U)$ all the same. It gives $t\in U(k)$
+whose fibre in $\widetilde S$ is a single point, so a decomposition group at $t$ is all of $\widetilde G$. For a point of $\widetilde S$
+over $t$ with image $s\in S^\circ$, the decomposition group of $s$ is the intersection of this with $H$, i.e.\ all of $H$. Hence
+$\rho(D_s)$ surjects onto $\Gamma/\Gamma'$, so $\rho(D_s)=\Gamma$.
+\end{proof}
+
+\begin{lemma}[Theorem of the fixed part]\label{mz:lem:fixed}
+Let $S'$ be a smooth connected complex variety and $\mathbb V$ a graded-polarizable variation of mixed Hodge structure of geometric
+origin on $S'$.
+\begin{enumerate}
+\item If the local monodromies of $\mathbb V$ at infinity are unipotent, the space $H^0(S',\mathbb V)$ of global flat sections carries a
+mixed Hodge structure for which each evaluation map $H^0(S',\mathbb V)\to\mathbb V_t$ is an injective morphism of mixed Hodge structures.
+\item In general, a global flat section which is a Hodge class at one point is a Hodge class at every point.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) is the theorem of the fixed part. For a curve base it is \cite[(4.19) Proposition]{SteenbrinkZucker}; the reduction of a smooth
+base to curves is \cite[Prop.~4.3.4, proof following (4.3.4.0)]{Katz72}, as recalled in \cite[pp.~10--11]{Andre92}. A variation of
+geometric origin is admissible, and with unipotent local monodromies it is good in the sense of \cite{Andre92}.
+
+(2) The local monodromies of a variation of geometric origin are quasi-unipotent. Fix a monodromy-stable lattice
+$\mathbb V_\ZZ$ and let $S''\to S'$ be the finite \'etale cover defined by the preimage of $\ker(\GL(\mathbb V_{\ZZ,t})\to\GL(\mathbb
+V_{\ZZ,t}/3))$. On $S''$ the local monodromies become unipotent, since an element of $\GL_n(\ZZ)$ that is congruent to $1$ modulo $3$
+and has only roots of unity as eigenvalues is unipotent (Serre's lemma). Let $e$ be the section, pulled back to $S''$, and suppose $e_t\in W_0\cap F^0$ at one point $t$. By (1) on
+$S''$, evaluation at $t$ is injective and strict for $W$ and $F$, so $e\in W_0\cap F^0$ in $H^0(S'',\mathbb V)$. Evaluation at any
+other point is a morphism of mixed Hodge structures and preserves this. Every point of $S'$ lifts to $S''$.
+\end{proof}
+
+\subsection{Hodge classes at the specified embedding}\label{ss:nonisol}
+Let $S$ be smooth, geometrically connected and quasi-projective over a
+number field and let $x\in S(\C)$ be $\overline{\Q}$-generic
+in the sense of Section~\ref{mz:subsec:spread}. We compare the Hodge
+classes at this specified point with those at a \emph{very general}
+point.
+
+\begin{proposition}\label{mz:prop:H}
+Let $\mathbb V$ be a sum of twists of the top cohomologies of
+smooth affine families defined over the ground field on $S$,
+with smooth projective relative
+compactifications and relative simple normal crossings boundary.
+Let $\mathbb T$ be a subquotient of a tensor construction on
+$\mathbb V\oplus\Q(1)$ in variations of rational mixed Hodge
+structure. For every Hodge class $h$ in $\mathbb T_x$, every
+flat continuation of $h$ is Hodge. On a connected finite
+\'etale cover, defined over a finite extension of the ground field,
+$h$ extends from a chosen lift of $x$ to a single-valued flat
+Hodge section.
+\end{proposition}
+
+The statement applies after shrinking in a spread of any fixed
+finite diagram of Nori motives. Indeed one can first choose
+affine generators over the function field by
+\cite[Lem.~4.1, pp.~7--8]{LL}, then spread those finitely many
+families and their compactifications and restrict to a common
+smooth open. The proof below uses arithmetic comparisons on the
+generators and their positive tensor constructions only.
+
+\begin{proof}
+We first work with a finite direct sum $\mathbb T$ of nonnegative
+tensor powers with twists, allowing products of different summands.
+These have integral lattices modulo torsion. We adapt the pure argument in
+\cite[Prop.~4.4 and \S5, pp.~7--9]{Hex01938} and
+\cite[Lem.~11.1 through Prop.~11.3, pp.~61--62]{Wang}.
+The replacement for a norm on a pure fixed part will be the
+point case of Corollary~\ref{cor:two}.
+
+\emph{Arithmetic fixation.}
+Suppose $\dim S>0$. Clear denominators, and in a local flat
+marking use the primitive column $v=(1,h)$ in
+$\mathbb U=\Q(0)\oplus\mathbb T$ of rank $n$.
+Use a common fixed spreading for the Hodge comparison of the
+unit, $\mathbb U$, and a Tate twist of $\mathbb U^\vee$
+with nonnegative Hodge indices. Indeed, for a smooth affine
+$r$-fold $Y$ the dual of $H^r(Y)$ is $H_c^r(Y)(r)$.
+Here $H_c^r(Y)=H^r(\overline Y,D)$ for the compactification
+with boundary $D$. For a simple normal crossings boundary we
+first pull the pair back along an affine-space bundle over
+$\overline Y$ with affine total space. Then use simultaneous
+suspension for the components of the pulled-back divisor and
+affine hyperplane restriction as in \cite[Prop.~3.1]{House119}
+and \cite[Lem.~4.1]{LL}, over the geometric function field.
+The maps of pairs and reset projectors are compatible in the
+Betti, de Rham and dyadic realizations.
+The finite diagram spreads after a finite extension and shrinking.
+The comparison maps are those of the geometric constructions,
+so this gives the compatible presentations required in
+\cite[\S8.1, pp.~42--45]{OpenAI-M}. Choose the fixed lattice
+and level modulo four on the same spread. A finite \'etale cover
+with a chosen lift does not change the analytic germ at $x$.
+
+Apply \cite[\S\S4.1--4.2, Lem.~4.2, pp.~21--24]{OpenAI-M}
+starting with a regular coordinate of transcendental value at $x$.
+We recall the precise inputs, writing $k$ for the integer
+measurement scale. Along a sequence $k\to\infty$ there is a
+lifted component over a number field with a fine sheet mapping
+into the marked neighborhood within $\exp(-\omega(k))$ of
+$x$, where $\omega(k)/k\to\infty$. Write $\Gamma_k$ for the
+image of its arithmetic fundamental group in the dyadic lattice
+in this marking. An orbit of finite instructions of size $d$
+gives a connected finite \'etale cover of degree $d$. The return
+lemma supplies a closed point with packets for the prescribed
+translates on that sheet. The least packet mass $\delta$ and the
+height $H$ of its image in the fixed affine coordinates satisfy
+\[
+ (1+H+\log k)/\delta\ \le\ d k^{\alpha_0}
+ \quad\text{for some fixed }\alpha_0<1 .
+\]
+Here and below the image $\Gamma_k$ is taken before this last
+varying cover. Auxiliary field extensions take all lifts of a
+packet, preserving its mass.
+
+Choose $\alpha_0<\alpha<1$, $0<2n\varepsilon<\alpha-\alpha_0$
+and $s=\lfloor\varepsilon\log_2 k\rfloor$. If along a subsequence
+some translate differs from $v$ at valuation at most $s$, obtain
+one at valuation exactly $s$ by repeated squaring. Indeed
+$(g^2-1)v=2(1+2C)(g-1)v$ for $g=1+4C$.
+Mark $v\bmod 2^{2s}$ and use the packets for the original and
+translated columns. Since $d\le 2^{2ns}$, the mass hypothesis
+(5.4) of \cite[p.~33]{OpenAI-M} holds with $\alpha$, taking
+$\max(7/10,(1+\alpha)/2)<\beta_-<\beta_+<1$.
+
+By \cite[Thms.~5.2(2)--(3), 5.5, pp.~30, 34]{OpenAI-M}
+we can transport the arrow test for the column from the unit
+to $\mathbb U$ on the digit band $[-s,s)$, with endpoints
+$\pm s\log 2/\log k$ in the units of \cite[\S5]{OpenAI-M}.
+The target size and the size after joining the image of the
+column are determined by this same mark and compared at the
+same selections. At either selection both flags can be
+replaced by their values at $x$. In the flat marking their
+distance is $O(\exp(-\omega(k)))$ by local holomorphicity.
+The original column respects both flags there and has weight
+at most zero, so is an arrow at both selections. Consequently
+the difference of the transported and original arrows at the
+second selection has column $2^s w$ with $w$ primitive. On
+each real copy it induces the injection
+\[
+  2^{-s}\Z_2/\Z_2\ \longrightarrow\ \Lambda_2/2^s\Lambda_2,
+       \qquad 2^{-s}u\longmapsto u w .
+\]
+The dyadic standard profile in \cite[Thm.~5.5, p.~34]{OpenAI-M}
+applies to the unit and to the mixed target $\mathbb U$.
+See also \cite[\S12.6, Prop.~12.10, p.~97]{OpenAI-ZP}
+for the profile on a subquotient of a seed. By the dyadic
+grading and arrow rules of \cite[\S5.1]{OpenAI-M}, the
+displayed injection on the two copies is an arrow from a
+hot upper half of size $2\varepsilon$ into a cold lower
+half of size zero. This is impossible. The argument uses
+only the prime two. Running the limiting comparison
+on any putative bad subsequence gives this contradiction, so
+$\Gamma_k v\subset v+2^s\Lambda_2$ eventually, for the fixed
+dyadic lattice $\Lambda_2$.
+
+Set $A_k=\langle\Gamma_k v\rangle_{\Z_2}$ and let $B_k$
+be its saturation in $\Lambda_2$.
+The actual orbit estimate \cite[Thm.~6.1, p.~35]{OpenAI-M}
+applies to this fixed integral vector on the lifted components.
+This is why we included the dual twist. The markings of the
+two sheets agree by continuation in the chosen chart.
+Since $v$ is primitive and $A_k\subset\Z_2v+2^sB_k$,
+\[
+ 2^{s(\operatorname{rank} B_k-1)}
+ \le [B_k:A_k]\le k^{o(1)}.
+\]
+Thus $B_k$ has rank one eventually. Every translate has first
+coordinate one, so $\Gamma_k$ fixes $v$.
+
+\emph{Algebraic points converging to the marked point.}
+Use the return lemma for the trivial cover of the lifted
+component. Let $u_k$ be the resulting closed point upstairs,
+with the embedding of $L_k=\kappa(u_k)$ placing it on the
+fine sheet, and let $b_k$ be its image in the fixed spread.
+Pull the fiber at $b_k$ back to $L_k$. Its Galois action over
+$L_k$ factors through $\Gamma_k$ by the map from the arithmetic
+fundamental group of $\operatorname{Spec} L_k$ to that of the
+lifted component. We need no such assertion for the possibly
+larger Galois group over $\kappa(b_k)$. By Betti--\'etale
+comparison in the sheet marking, the fixed dyadic vector is
+the realization of the very same column continued from $x$.
+Apply Corollary~\ref{cor:two} to the generators with the Tate
+line over $L_k$. Further finite extension neither changes this
+complex fiber nor loses fixation. The continued rational vector
+is therefore Hodge. Projecting to $S$ gives algebraic points
+converging to $x$ on which the \emph{same local flat vector}
+$h$ is Hodge.
+
+\emph{The marked Hodge germ.}
+We use the last argument of \cite[proof of Prop.~3.1, p.~6]{LL}.
+Pass to an affine open over $\overline{\Q}$ containing $x$.
+The locus of integral Hodge classes on the sheet through $(x,h)$
+is locally a closed analytic subspace of the base. Our variations
+are admissible and graded-polarizable. By
+\cite[Thm.~1 and Cor.~2, p.~1]{BPS}, on a smooth projective
+compactification each component extends to a finite proper
+analytic space. Its image is algebraic by Chow's theorem and
+has the same dimension. In particular, if the marked germ
+has less than full dimension, its finitely many local branches
+are contained in a finite union of proper closed complex
+algebraic subsets of the base, by taking the images of the
+irreducible components through $(x,h)$.
+
+Take a nonzero regular function vanishing on this union.
+Write it as $\sum_j a_j f_j$ with $f_j$ regular over
+$\overline{\Q}$ and the $a_j\in\C$ linearly independent over
+$\overline{\Q}$. At all sufficiently late points of the
+algebraic sequence each $f_j$ must vanish, hence also at $x$
+by continuity. Genericity forces every $f_j$ to be zero, a
+contradiction. Thus the marked germ fills the smooth base germ.
+Analytic continuation on the universal cover preserves
+the condition $h\in F^0$ by the identity theorem, and $W_0$ is
+flat. The zero-dimensional base case is immediate.
+
+\emph{Subquotients and finite orbits.}
+In any transported frame the joint Mumford--Tate group of
+$\mathbb V$ and the Tate line at another point is now contained in its group at
+$x$, by the positive tensor detectors of
+\cite[Lem.~6.1, p.~17]{OpenAI-ZP}. The assertion passes to any
+$\mathbb T$ in the statement: its defining subspaces are flat
+sub-Hodge structures and the point groups on the subquotient
+are the images of the corresponding groups on the generators.
+In particular we have not lifted a Hodge vector through a
+mixed quotient. At $x$ the monodromy translates of an integral
+Hodge vector project to integral Hodge classes of the same
+polarization norm in $\Gr^W_0$. This set is finite by positive
+definiteness on type $(0,0)$. Projection is injective on Hodge
+vectors by strictness and the absence of Hodge vectors in
+$W_{-1}$. Here use the induced saturated lattice on the
+subquotient, and a flat graded polarization.
+The orbit is therefore finite. Its stabilizer defines
+a finite \'etale cover, which descends after a finite extension
+by invariance of geometric finite \'etale covers under
+algebraically closed extension in characteristic zero.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+Fix a covered prime $\ell$ and choose $s$ as in Lemma~\ref{mz:lem:hilbert}. Write $G=G_\ell(M)$, so that $G^\circ=G_\ell(M_s)^\circ=\MT(M_s)\otimes\QQ_\ell$ by
+Theorem~\ref{mz:thm:core}.
+
+\emph{Step 1: $\MT(M_s)\subset\MT(M)$.} Let $T$ be a tensor construction and $h\in\Hdg(\mathbb T_x)$. By
+Proposition~\ref{mz:prop:H}, $h$ extends to a global flat section on a finite cover $S'$ which is Hodge everywhere, in particular at a point
+$s'$ over $s$. Hence $\MT(M_s)$ fixes $h$ (transported along the path). Since $\MT(M)$ is the pointwise stabilizer of all the spaces
+$\Hdg(\mathbb T_x)$ by (MT3), $\MT(M_s)\subset\MT(M)$.
+
+\emph{Step 2: $\MT(M)\subset\MT(M_s)$.} Let $h\in\Hdg(\mathbb T_s)$. By Theorem~\ref{mz:thm:core} and Lemma~\ref{mz:lem:invariants},
+$h\otimes1$ is fixed by $G_\ell(M_s)^\circ=G^\circ$. The group $G^\circ$ contains the identity component of the geometric monodromy group (the latter is
+normal in $G$ and connected after a finite cover), so $h$ is invariant under a finite-index subgroup of $\pi_1(S(\CC),s)$. Thus $h$ extends
+to a global flat section on a finite \'etale cover. It is Hodge at $s$, so by Lemma~\ref{mz:lem:fixed}(2) it is Hodge everywhere, in particular at
+$x$. Hence $\MT(M)$ fixes $h$. As $\MT(M_s)$ is the pointwise stabilizer of the spaces $\Hdg(\mathbb T_s)$, $\MT(M)\subset\MT(M_s)$.
+
+\emph{Conclusion.} $G_\ell(M)^\circ=\MT(M_s)\otimes\QQ_\ell=\MT(M)\otimes\QQ_\ell$. \qed
+
+\begin{remark}
+The proof shows that every closed point that is Hilbertian for one covered prime $\ell$ (for instance $\ell=2$) is Hodge-generic. Only
+Proposition~\ref{mz:prop:H} uses information near the transcendental point $x$.
+\end{remark}
+
+\begin{remark}
+At $\ell=2$ Lemma~\ref{mz:lem:hilbert} can be skipped. The spread $\mathbb V$ is a path-geometric system: its summands are
+generators \cite[Def.~6.7]{OpenAI-ZP} and the unit is an anchor \cite[Def.~6.5]{OpenAI-ZP}. Pass to a connected finite \'etale cover of
+$S$ trivializing the lattice modulo $4$, and to a finite extension of $k$ for the arithmetic level \cite[\S6.1 and p.~134]{OpenAI-ZP};
+neither step changes the generic Mumford--Tate group or the identity component of the Zariski closure of the arithmetic image. Then
+\cite[Theorem~15.3, p.~136]{OpenAI-ZP} applies; it holds ``on any smooth irreducible base of definition''. Applied to $\mathbb V$ on
+$S$, it identifies $G_2(M)^\circ$, the identity component of the Zariski closure of the image of
+$\pi_1^{\et}(S)$, with the generic Mumford--Tate group of $\mathbb V$ over $\QQ_2$. That group equals $\MT(M)$ because $x$ is
+Hodge-generic, which is Proposition~\ref{mz:prop:H} together with Lemma~\ref{mz:lem:fixed}(2). The Hilbert route is needed only at odd
+$\ell$, where $(W_\ell)$ is a statement over number fields.
+\end{remark}
+
+\section{Absolute Hodge classes for mixed motives}\label{mz:sec:abs}
+
+For $\sigma\in\Aut(\CC)$ and $M\in\MM(K)$, let $M^\sigma\in\MM(\sigma K)$ be the conjugate motive. There is a canonical
+$\sigma$-semilinear isomorphism $\sigma_\dR\colon M_\dR\otimes_K\CC\to M^\sigma_\dR\otimes_{\sigma K}\CC$, and a canonical
+$\QQ_\ell$-linear isomorphism $\sigma_{\et}\colon M_\ell\to M^\sigma_\ell$ (transport of structure along
+$\sigma\colon\overline K\to\overline{\sigma K}$; it is $\ZZ_\ell$-linear on integral lattices).
+
+In this section we prove Theorem~\ref{thm:B} in the following precise form. Let $K\subset\CC$ be finitely generated, $M\in\MM(K)$, $T$ a
+tensor construction of $M$, and $h\in\Hdg(T)$. For every $\sigma\in\Aut(\CC)$ there is a unique $h^\sigma\in\Hdg(T^\sigma)$ such that
+\begin{align*}
+\text{(dR)}\quad & c(h^\sigma)=\sigma_\dR\bigl(c(h)\bigr),\\
+\text{(\'et)}\quad & \mathrm{comp}_\ell(h^\sigma)=\sigma_{\et}\bigl(\mathrm{comp}_\ell(h)\bigr)\quad\text{for every fully covered prime }\ell .
+\end{align*}
+In particular (dR) and (\'et) at $\ell=2$ hold unconditionally.
+
+\emph{Order of proof.} We first treat number fields. Part (\'et) follows from Theorem~\ref{mz:thm:core}, the pure theorems and
+Lemma~\ref{mz:lem:inject} (\S\ref{mz:subsec:abset}); the class $h^\sigma$ is produced at $\ell=2$, and odd primes only enter to check
+(\'et) there. Part (dR) then follows from the two-embedding method of \cite{House121},
+with one computation redone for mixed objects (\S\ref{mz:subsec:absdR}). Finally Proposition~\ref{mz:prop:H} reduces finitely generated
+$K$ to number fields (\S\ref{mz:subsec:absred}). Theorems~\ref{thm:A} and~\ref{mz:thm:full} are not used, and
+Proposition~\ref{mz:prop:H} does not use absolute Hodge classes. There is no circularity.
+
+\emph{Uniqueness.} A class $h^\sigma$ as in (dR) is determined by $c(h^\sigma)$, because $c$ is injective. A class as in (\'et) is determined
+by $\mathrm{comp}_\ell(h^\sigma)$, because $\mathrm{comp}_\ell$ is injective. So uniqueness holds for (dR) and for (\'et) separately.
+
+\subsection{The graded part}\label{mz:subsec:absgr}
+\begin{lemma}\label{mz:lem:gr}
+Let $N$ be a subquotient of $\gr^W_wT$ for some $T\in\langle M\rangle$. Then $N$ is isomorphic in $\MM(K)$ to a direct summand of a
+finite sum of objects $H^i(Y)(j)$ with $Y/K$ smooth projective. In particular, when $K$ is a number field (the only case used, in
+Proposition~\ref{mz:prop:abset}), Hodge classes of $\gr^W_0T$ satisfy (dR) and (\'et) at
+$\ell=2$ by \cite[Theorem~1.1]{House121} (see also \cite[Theorem~A]{Hex01938}, whose de Rham and $\ell=2$ statements use the dyadic
+inputs alone, p.~2), and (\'et) at odd $\ell$ under $(P_\ell)$, which is the \'etale clause of \cite[Thm.~A]{Hex01938} at $\ell$
+(Definition~\ref{hyp:P}).
+\end{lemma}
+\begin{proof}
+The weight filtration of $\MM(K)$ is \cite[Thm.~10.2.5]{HMS} (due to Arapura). For the geometric generators $H^n(X,Y)$ its graded
+pieces are kernels of morphisms between Grothendieck motives \cite[Cor.~10.2.6]{HMS}; every object is a subquotient of tensor
+constructions on these generators, so by exactness of $\gr^W$ all graded pieces are pure. By the weight spectral sequence of a normal-crossings compactification of the pairs presenting $T$
+\cite[Thm.~6.3.5]{Arapura}, $\gr^W_wT$ is a subquotient of a sum of $H^i(Y)(j)$ with $Y$ smooth projective. Let $B\subset A\subset H$ be the
+corresponding subobjects, and $Q$ the Lefschetz polarization of $H$. It is a morphism of motives: the Lefschetz operator is one, its
+inverse on the relevant degrees is one because Betti realization is faithful, exact and conservative, so the primitive decomposition is
+motivic. The restriction of $Q$ to $B$ is nondegenerate, because $B_B$ is a sub-Hodge structure of a polarized one. Hence
+$A=B\oplus(A\cap B^{\perp_Q})$. The map $B\oplus(A\cap B^{\perp_Q})\to A$ is a morphism of Nori motives that is an isomorphism after Betti
+realization, so it is an isomorphism. Therefore $A/B\simeq A\cap B^{\perp_Q}$, which is a summand of $H$ by the same argument. (This is also a consequence of
+\cite[Thm.~10.2.7(2)]{HMS}: pure Nori motives form a semisimple abelian category.) A Hodge class of a motivic direct summand $eH$ is
+absolute Hodge in $eH$, since the projector $e$ commutes with $c$, $\mathrm{comp}_\ell$, $\sigma_\dR$
+and $\sigma_\et$.
+\end{proof}
+
+\subsection{\texorpdfstring{Number fields: the \'etale part at $\ell=2$, and at odd $\ell$ under $(W_\ell)$ and $(P_\ell)$}{Number fields: the etale part at l=2, and at odd l under (W\_l) and (P\_l)}}\label{mz:subsec:abset}
+\begin{proposition}\label{mz:prop:abset}
+Let $K$ be a number field, $T$ a tensor construction of $M\in\MM(K)$, $h\in\Hdg(T)$ and $\sigma\in\Aut(\CC)$. There is a unique
+$w\in\Hdg(T^\sigma)$ such that $\mathrm{comp}_2(w)=\sigma_{\et}\mathrm{comp}_2(h)$. It satisfies
+$\mathrm{comp}_\ell(w)=\sigma_{\et}\mathrm{comp}_\ell(h)$ for every fully covered prime $\ell$.
+\end{proposition}
+\begin{proof}
+Fix a fully covered prime $\ell$ and put $u_\ell=\sigma_{\et}\mathrm{comp}_\ell(h)$.
+\begin{enumerate}
+\item By Theorem~\ref{mz:thm:core} and Lemma~\ref{mz:lem:invariants}, $\mathrm{comp}_\ell(h)$ is fixed by $G_\ell(M)^\circ$, hence by
+$G_{K'}$ for a finite extension $K'/K$. By transport of structure $u_\ell$ is fixed by $G_{\sigma K'}$, which is open in $G_{\sigma K}$.
+Since $\sigma K$ is a number field, Theorem~\ref{mz:thm:core} and Lemma~\ref{mz:lem:invariants} for $M^\sigma$ give
+$u_\ell\in\mathrm{comp}_\ell\bigl(\Hdg(T^\sigma)\otimes\QQ_\ell\bigr)$.
+\item The weight filtration is motivic, so $\sigma_{\et}$ respects $W$. Let $\bar h\in\Hdg(\gr^W_0T)$ be the image of $h$. The image of
+$u_\ell$ in $\gr^W_0$ is $\sigma_{\et}\mathrm{comp}_\ell(\bar h)$. By Lemma~\ref{mz:lem:gr} (at $\ell=2$ unconditionally, at odd $\ell$ under
+$(P_\ell)$) this equals $\mathrm{comp}_\ell(\bar h^\sigma)$ for a rational class $\bar h^\sigma\in\Hdg(\gr^W_0T^\sigma)$ that
+also satisfies (dR). Since $c$ is injective, $\bar h^\sigma$ does not depend on $\ell$.
+\item Let $\pi\colon\Hdg(T^\sigma)\to\Hdg(\gr^W_0T^\sigma)$ be the projection. It is injective by Lemma~\ref{mz:lem:inject}. By (1)
+and (2), $\bar h^\sigma$ lies in $\pi(\Hdg(T^\sigma))\otimes\QQ_\ell$. A rational vector lying in $A\otimes\QQ_\ell$, for a rational subspace
+$A$, lies in $A$. Hence $\bar h^\sigma=\pi(w)$ for a unique $w\in\Hdg(T^\sigma)$. By (1), $u_\ell=\mathrm{comp}_\ell(w')$ for some
+$w'\in\Hdg(T^\sigma)\otimes\QQ_\ell$ with $\pi(w')=\bar h^\sigma=\pi(w)$, so $w'=w$ by injectivity of $\pi\otimes\QQ_\ell$.
+\end{enumerate}
+Thus $\mathrm{comp}_\ell(w)=u_\ell$ for every fully covered $\ell$, with $w$ independent of $\ell$. Uniqueness holds because $\mathrm{comp}_\ell$ is
+injective.
+\end{proof}
+
+\subsection{Number fields: the de Rham part}\label{mz:subsec:absdR}
+Let $K$ be a number field, $h\in\Hdg(T)$, $\sigma\in\Aut(\CC)$, and let $w\in\Hdg(T^\sigma)$ be the class of
+Proposition~\ref{mz:prop:abset}. We show $c(w)=\sigma_\dR c(h)$. Together with Proposition~\ref{mz:prop:abset}, this proves
+Theorem~\ref{thm:B} over number fields, with $h^\sigma=w$.
+
+\emph{Complex conjugation.} By Lemma~\ref{lem:absquot} we may take $T=\bigoplus_iH^{r_i}(A_i)(j_i)$ with $A_i/K$ smooth affine. Let
+$c_\infty$ be complex conjugation, and $F_\infty\colon A^{c_\infty}(\CC)\to A(\CC)$ the antiholomorphic diffeomorphism induced by
+$A^{c_\infty}\to A$ over $\operatorname{Spec} c_\infty$. Pullback $F_\infty^*\colon H^m(A(\CC),\QQ)\to H^m(A^{c_\infty}(\CC),\QQ)$ respects $W$ (it
+extends to good compactifications) and carries $F$ to $\overline F$. A rational class in $W_0\cap F^0$ also lies in $\overline F^0$, so
+$F_\infty^*$ carries Hodge classes of $H^m(A)$ to Hodge classes of $H^m(A^{c_\infty})$. On $\QQ(n)=(2\pi i)^n\QQ$ put the sign
+$(-1)^n$, so that $h^{c_\infty}:=(-1)^nF_\infty^*h$ on $H^m(A)(n)$ is a Hodge class. (dR): computing $H_\dR(A/\CC)$ by smooth forms, the
+semilinear map $c_{\infty,\dR}$ sends a form $\omega$ to $\overline{F_\infty^*\omega}$; a class $(2\pi i)^n\eta_0$ with $\eta_0$ real closed
+goes to $(-2\pi i)^nF_\infty^*\eta_0$, which represents $c(h^{c_\infty})$. (\'et): the morphism $A^{c_\infty}\to A$ induces $F_\infty^*$ on
+$H^m(-,\ZZ/\ell^k)$ and acts on $\mu_{\ell^k}(\CC)$ by $\zeta\mapsto\zeta^{-1}$, giving the same sign $(-1)^n$ on $\ZZ_\ell(n)$; pass to the
+limit over $k$. This is the computation of \cite[Prop.~2.2, App.~C]{House121}, written there for smooth projective varieties and
+$\ell=2$; it uses neither properness nor $\ell=2$. By uniqueness the resulting class is $w$. Both (dR) and (\'et) are compatible with
+composition in $\sigma$, and either $\sigma$ or $c_\infty\circ\sigma$ fixes $i$. So we may assume $\sigma(i)=i$.
+
+\emph{Embeddings fixing $i$.} Both sides of the claim are $\QQ$-linear in $h$, since $w$ depends linearly on $h$ by uniqueness. Enlarge
+$K$ to a finite Galois extension $F$ of $\QQ$ containing $K(i)$, and put $\iota_1=\mathrm{id}$, $\iota_2=\sigma|_F$. Choose Betti lattices of $T$ and $T^\sigma$ whose $2$-adic completions are carried by $\mathrm{comp}_2$ onto
+one and the same stable \'etale lattice (paired lattices, as in \cite[pp.~13--14 and App.~B.4]{House121}). Choose a positive integer $N$
+such that $v:=Nh$ and $v':=Nw$ are integral in these lattices. By Proposition~\ref{mz:prop:abset} at
+$\ell=2$, $\mathrm{comp}_2(v')=\sigma_{\et}\mathrm{comp}_2(v)$, so $v'$ is the dyadic transport $\tau_2(v)$ of \cite[\S4]{House121}. Put
+$u=c(v)$. By the sentence closing \cite[\S15.4, p.~140]{OpenAI-ZP}, ``a Hodge vector at an ordinary algebraic point has algebraic de
+Rham coordinates'', so $u$ has algebraic coordinates. Enlarge $F$ finitely so that $u\in T_\dR(F)$ and $G_F$ fixes
+$\mathrm{comp}_2(v)$ (Theorem~\ref{mz:thm:core} and Lemma~\ref{mz:lem:invariants}), and further for the paired flags and the level. The
+graph columns $(v,1)$ and $(v',1)$ are primitive because of the unit coordinate, and $\mathrm{comp}_2\oplus\mathrm{id}$ carries both to
+$(\mathrm{comp}_2(v),1)$ in the common \'etale space of $T_{\overline\QQ}$, in which $\sigma_{\et}$ becomes the identity
+\cite[\S4]{House121}. So their saturated lattices define the same $\Gal(\overline\QQ/F)$-invariant saturated subgroup of the common
+dyadic wire. This is the common test that \cite[Theorem~3.2]{House121} compares.
+
+\cite[Theorem~5.2]{House121} is stated for pure $V$. We run its proof with $T$ in place of $V$. The proof has four inputs.
+\begin{enumerate}
+\item Algebraicity of $u$, by the sentence closing \cite[\S15.4, p.~140]{OpenAI-ZP}; it follows Theorem~15.5 there and is stated in
+ordinary mathematics, for path-geometric systems. These include $T$ directly: by
+\cite[Lemma~4.1]{LL}, $T$ is a subquotient of a sum of objects $H^r(U)(b)$ with $U$ smooth affine of dimension $r$; each is a generator
+in the sense of \cite[Def.~6.7]{OpenAI-ZP}, and the unit is an anchor \cite[Def.~6.5]{OpenAI-ZP}. This gives the path-geometric
+presentation over a point.
+\item The two-embedding comparison \cite[Theorem~3.2]{House121}, for fixed diagrams in the paired category of
+\cite[App.~A.1]{House121}. Its generators are the groups $H^m(U)(j)$ of smooth affine $U$, so it contains $T\oplus\QQ(0)$ and
+$T^\sigma\oplus\QQ(0)$. The seeds of \cite[Def.~10.7]{OpenAI-ZP} used there are pure, but they serve only as measurement backgrounds; the
+measured diagrams may be mixed: dyadic profiles of mixed targets are standard by \cite[Thm.~5.5]{OpenAI-M} and
+\cite[Prop.~12.10, p.~97]{OpenAI-ZP}, and mixed affine subquotients belong to the paired category \cite[App.~A.1]{House121}.
+\item Paired flag generation \cite[Prop.~5.1]{House121}, stated for every object of the paired category.
+\item The graph-line residue computation. This is the only place where purity is used, and we redo it now.
+\end{enumerate}
+
+\emph{The graph line for mixed $T$.} Work in $T\oplus\QQ(0)$ at $\iota_1$ and in $T^\sigma\oplus\QQ(0)$ at $\iota_2$. The active flag on
+$T_\dR\oplus F$ has $P^0$ everything, $P^1=F\cdot(u,1)$ and $P^2=0$. By \cite[Prop.~5.1]{House121} one finite diagram generates it at both
+embeddings. Under comparison its step one is $\CC\cdot(v,1)$ at $\iota_1$ and $\CC\cdot(c^{-1}(\sigma u),1)$ at $\iota_2$. The dormant
+flag is the Hodge filtration. Put $L_1=\QQ(v,1)$ and $L_2=\QQ(v',1)$, with $\Lambda_{L_1}=\ZZ(v,1)$ and $\Lambda_{L_2}=\ZZ(v',1)$.
+\begin{itemize}
+\item \emph{Gauge.} Use the $k$-gauge \cite[(10.3), p.~64]{OpenAI-ZP}, $\|\sum_ms_mv_m\|_k^2=\sum_mk^m\|v_m\|_{\mathrm{Hdg}}^2$, where
+$s_m$ is the lift of $\gr^W_m$ given by the real splitting. That splitting is functorial \cite[p.~64]{OpenAI-ZP}. The vector $(v,1)$ is the
+image of $1$ under a morphism $\QQ(0)\to T\oplus\QQ(0)$ of mixed Hodge structures, so it lies in $s_0(\gr^W_0)$, and
+$\|(v,1)\|_k=\|(\bar v,1)\|_{\mathrm{Hdg}}$ for every $k$. The same holds for $(v',1)$. So both covolumes are independent of the scale,
+exactly as in the pure case, and $\log\mathrm{covol}(\Lambda_{L_j})/\log k=o(1)$.
+\item \emph{Seed calls and packet mass.} As in \cite[App.~B.4(2)]{House121}, the paired active-flag diagram for $T\oplus\QQ(0)$ uses
+finitely many seed calls of height and depth $O(1)$, and the packet mass is the constant $1/[F':\QQ]$. The objects $T$ and $T^\sigma$ enter
+only through the fixed finite diagram of generators, so nothing here depends on purity.
+\item \emph{Frames.} Each primitive graph column extends to an integral basis, so the basis change putting $L_j$ in coordinate position
+has fixed norm and inverse norm. Frames adapted to $L_j$ and the dormant Hodge flag can be chosen polynomially conditioned in the $k$-gauge, since
+$L_j$ is a sub-Hodge structure of type $(0,0)$ \cite[\S10.7]{OpenAI-ZP}. One can choose a frame adapted to $L_j$ and the active flag with norm and inverse norm $O(1)$,
+measured as in \cite[Prop.~11.2]{OpenAI-ZP} in lattice coordinates: either $L_j$ lies in the active step, or it meets it at a fixed
+positive angle (next item). This is what \cite[Prop.~11.2(iii), p.~75]{OpenAI-ZP}
+requires; the frames for the two flags may differ.
+\item \emph{Indices.} Both lines lie in $F^0$ and meet $F^1$ trivially, because of the unit coordinate, so the dormant index is $0$ on both.
+The active index is $1$ on $L_1$. On $L_2$ it is $\mathbf 1_{c(v')=\sigma u}$, by comparing last coordinates in
+$\CC\cdot(c^{-1}(\sigma u),1)$. If $c(v')\ne\sigma u$, then $d=c^{-1}(\sigma u)-v'$ is a fixed nonzero vector. Distances of flags in
+\cite[Prop.~11.2, p.~75]{OpenAI-ZP} are measured in lattice coordinates, which do not depend on $k$. There $L_2$ and
+$\CC\cdot(c^{-1}(\sigma u),1)$ are two fixed distinct lines, so the angle between them is fixed and positive, as in the pure case. Hence
+the active frame bound holds, and the active index on $L_2$ is $0$, as at $-z$ in the proof of \cite[Theorem~15.5, p.~140]{OpenAI-ZP}.
+\item \emph{Sizes.} For a common band with upper endpoint $R$ and multiplicity one, \cite[(11.4)]{OpenAI-ZP} gives the residue sizes
+$2R+2\eta_1$ at $\iota_1$ and $2R+2\eta_2\cdot\mathbf 1_{c(v')=\sigma u}$ at $\iota_2$. They agree by \cite[Theorem~3.2]{House121}, and
+$\eta_1\ge1-\mathrm{st}\,\beta>0$. Hence $c(v')=\sigma u$. No equality $\eta_1=\eta_2$ is assumed in advance.
+\end{itemize}
+Dividing by $N$ gives $c(w)=\sigma_\dR c(h)$. Both lines lie in $W_0$ and meet $W_{-1}$ trivially, so by the gauge computation above no
+weight correction enters (11.4); their induced jumps are those of the auxiliary paired flag. Nothing in this subsection uses
+Section~\ref{sec:core}.
+
+\subsection{Finitely generated fields}\label{mz:subsec:absred}
+Let $K$ be finitely generated. We first reduce to geometric objects, by the following lemma.
+
+\begin{lemma}[Passage to subquotients]\label{lem:absquot}
+To prove Theorem~\ref{thm:B} it suffices to treat Hodge vectors
+in finite sums of Tate twists of the top cohomology of smooth
+affine varieties over $K$.
+\end{lemma}
+\begin{proof}
+These sums are closed under tensor products by affine vanishing
+and K\"unneth. Thus the assertion for their vectors gives it
+for vectors in their exterior powers with arbitrary twists by
+the rational alternating projector. Given the motive carrying
+the vector in Theorem~\ref{thm:B}, write it as $A/B$ with
+$B\subset A\subset V$ in $\MM(K)$ and $V$ such a sum, using
+\cite[Lem.~4.1]{LL}. Set $d=\dim H_B(B)$. The line $\det H_B(B)$
+has type $(p,p)$ for some $p$. Fix a nonzero rational vector
+$b$ of $\det H_B(B)(p)$, hence a Hodge vector.
+
+Exterior multiplication gives a canonical injection
+\[
+ j:\det(B)(p)\otimes(A/B)\ \longrightarrow\
+        (\textstyle\bigwedge^{d+1} V)(p),\qquad
+        b\otimes h\longmapsto b\wedge\widetilde h .
+\]
+Indeed the formula is independent of the lift $\widetilde h$
+to $A$, and extension of a basis of $B$ to one of $V$ proves
+injectivity. This construction uses only the inclusion and
+quotient maps and alternation, so it respects all comparisons.
+For a Hodge vector $h$ both $b$ and $z=j(b\otimes h)$ are
+Hodge vectors in the indicated twisted exterior powers of $V$.
+No Hodge lift of $h$ has been chosen.
+
+By hypothesis the conjugates $b^\sigma,z^\sigma$ are rational
+Hodge vectors with all the required comparisons. The de Rham
+comparison places $b^\sigma$ in the conjugate twisted determinant
+line and $z^\sigma$ in the image of $j^\sigma$. Membership in
+these rational subspaces can be tested after complexification.
+Since $b^\sigma$ spans its line, there is a unique rational
+$h^\sigma$ with $j^\sigma(b^\sigma\otimes h^\sigma)=z^\sigma$.
+The injection $j^\sigma(b^\sigma\otimes-)$ is a morphism of
+mixed Hodge structures, so strictness makes $h^\sigma$ Hodge.
+Applying injectivity in de Rham and in each \'etale realization
+gives precisely the two asserted comparisons for $h^\sigma$.
+\end{proof}
+
+So we may assume $T=\bigoplus_iH^{r_i}(A_i)(j_i)$ with $A_i/K$ smooth affine of dimension $r_i$. Spread $T$ and $h$ as in
+\S\ref{mz:subsec:spread}, with $x$ $\overline\QQ$-generic; the spread $\mathbb T$ is a sum of twisted top cohomologies of smooth affine
+families, and all comparisons below are those of these families.
+\begin{enumerate}
+\item By Proposition~\ref{mz:prop:H}, after a finite \'etale cover $S'$ defined over a number field $E$, $h$ is a global flat section
+$\tilde h$ of $\mathbb T$ on $S'(\CC)$ which is Hodge at every point.
+\item The de Rham counterpart $c(\tilde h)$ is a global horizontal section of the Gauss--Manin connection $(\mathcal T_\dR,\nabla)$ on
+$S'_\CC$. The families have smooth projective relative compactifications with relative normal crossings boundary
+(\S\ref{mz:subsec:spread}), which is the situation of \cite[II, Prop.~6.14]{Deligne70}; so that connection has regular singularities
+\cite[II, Thm.~7.9]{Deligne70}, so this analytic horizontal section is algebraic
+\cite[II, Thm.~5.9]{Deligne70}.
+\item Fix a closed point $s'\in S'(\overline\QQ)$. The global horizontal sections over $\CC$ are $\CC$-combinations of those defined
+over $\overline\QQ$, and evaluation at $s'$ is injective. The value $c(\tilde h)_{s'}=c(h_{s'})$ has algebraic coordinates. Indeed, for
+$\sigma\in\Aut(\CC/\overline\QQ)$ we have $T_{s'}^\sigma=T_{s'}$ and $\sigma_{\et}=\mathrm{id}$, so $h_{s'}^\sigma=h_{s'}$ by
+uniqueness in the number-field case of (\'et); then (dR) gives $\sigma_\dR c(h_{s'})=c(h_{s'})$. (Alternatively use
+the sentence closing \cite[\S15.4, p.~140]{OpenAI-ZP}.) Hence $c(\tilde h)$ is defined over $\overline\QQ$.
+\item Let $\sigma\in\Aut(\CC)$. Then $\sigma_\dR c(\tilde h)$ is a global horizontal section on $S'^\sigma$. Its value at $\sigma(s')$
+is $\sigma_\dR c(h_{s'})=c(h_{s'}^\sigma)$, by the number-field case at $s'$. Under comparison it corresponds to a global flat section $g$ of
+$\mathbb T^\sigma$ on $S'^\sigma(\CC)$. That section is rational at $\sigma(s')$, hence rational everywhere, and Hodge at $\sigma(s')$,
+hence Hodge everywhere by Lemma~\ref{mz:lem:fixed}(2).
+\item Put $h^\sigma=g_{\sigma(x)}$. It is a Hodge class of $T^\sigma$ with $c(h^\sigma)=\sigma_\dR c(h)$. This is (dR).
+\item For (\'et), fix a fully covered prime $\ell$. The section $\mathrm{comp}_\ell(\tilde h)$ is a global section of the lisse sheaf $\mathbb T_\ell$ on
+$S'_{\overline\QQ}$, and $\sigma_{\et}\mathrm{comp}_\ell(\tilde h)$ is a global section of $\mathbb T^\sigma_\ell$ on $S'^\sigma_{\overline\QQ}$.
+So is $\mathrm{comp}_\ell(g)$. The two agree at $\sigma(s')$ by the number-field case, hence everywhere, as $S'^\sigma$ is connected. At
+$\sigma(x)$ this reads $\sigma_{\et}\mathrm{comp}_\ell(h)=\mathrm{comp}_\ell(h^\sigma)$. This proves Theorem~\ref{thm:B}. \qed
+\end{enumerate}
+
+\begin{remark}
+For $\sigma\in\Aut(\CC/K)$, Theorem~\ref{thm:B} gives an action of $G_K$ on $\Hdg(T)$ that is compatible with the $\ell$-adic action on
+$\Hdg(T)\otimes\QQ_\ell$ for every fully covered $\ell$. This is what Theorem~\ref{mz:thm:full} uses on the Galois side.
+\end{remark}
+
+\section{The full Galois group and its components}\label{mz:sec:full}
+
+\begin{theorem}[Refinement of Corollary~\ref{cor:full}]\label{mz:thm:full}
+Let $K\subset\CC$ be finitely generated and $M\in\MM(K)$. There is an algebraic subgroup $G(M)\subset\GL(M_B)\times\GG_m$
+defined over $\QQ$ with the following properties.
+\begin{enumerate}
+\item $G(M)^\circ=\MT(M)$, and $G_\ell(M)=G(M)\otimes\QQ_\ell$ for every fully covered prime $\ell$, in particular for $\ell=2$.
+\item Let $K_M\subset\overline K$ be the field generated over $K$ by the de Rham coordinates $c(h)$ of all Hodge classes $h$ in all tensor
+constructions of $M$. Then $K_M/K$ is finite Galois, and $\pi_0G(M)\simeq\Gal(K_M/K)$. For a finite extension
+$K'\subset\overline K$ of $K$ one has $\pi_0G_\ell(M_{K'})\simeq\Gal(K'K_M/K')$. For an arbitrary field $K\subset K'\subset\overline K$, if
+$G_\ell(M_{K'})$ is connected then $K'\supset K_M$. Thus $K_M$ is the smallest field between $K$ and $\overline K$ over which $G_\ell(M)$
+becomes connected, for every fully covered $\ell$. The group $G(M)$, the field $K_M$ and
+$\pi_0G(M)\simeq\Gal(K_M/K)$ are unconditional.
+\item For fully covered $\ell$, restriction to the graded pieces induces $\pi_0G_\ell(M)\simeq\pi_0G_\ell(\gr^WM)$; and
+$K_M=K_{\gr^WM}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a finite detecting list.} By Noetherianity there are finitely many tensor constructions $T_1,\dots,T_m$ such that
+$\MT(M)$ is the pointwise stabilizer of $C_j:=\Hdg(T_j)$, $1\le j\le m$, by (MT3).
+
+\emph{Step 2: the Galois action on Hodge classes.} Let $T$ be a tensor construction of $M$. By Theorem~\ref{thm:B} (absolute
+Hodge classes), each $h\in\Hdg(T)$ and each $\sigma\in\Aut(\CC/K)$ give a Hodge class $h^\sigma\in\Hdg(T)$ with
+$c(h^\sigma)=\sigma_\dR c(h)$ and $\mathrm{comp}_\ell(h^\sigma)=\sigma_{\et}\mathrm{comp}_\ell(h)$ for every fully covered $\ell$. Here
+$T^\sigma=T$ because
+$\sigma$ fixes $K$. Uniqueness in Theorem~\ref{thm:B} makes $h\mapsto h^\sigma$ a $\QQ$-linear left action of $\Aut(\CC/K)$ on
+$\Hdg(T)$. If $\sigma$ fixes $\overline K$, then $\sigma_{\et}$ is the identity on $\ell$-adic cohomology over $\overline K$, so
+$h^\sigma=h$, and therefore $\sigma_\dR c(h)=c(h)$. This shows $c(h)\in T_\dR\otimes_K\overline K$, and the action factors through
+$G_K$. For $\tau\in G_K$ the operator $\tau_{\et}$ is $\rho_\ell(\tau)$. In the rest of this step we take $\ell=2$, so everything
+here is unconditional; Step~4 uses (\'et) at the given fully covered $\ell$.
+
+Let $L\subset\overline K$ be the field generated over $K$ by the de Rham coordinates of the finitely many spaces $C_j$. It is a finite
+extension of $K$. We claim $L=K_M$. Let $\tau\in G_L$ and $h\in C_j$. Then $c(h^\tau)=\tau c(h)=c(h)$, so $h^\tau=h$ and $\rho_2(\tau)$
+fixes $\mathrm{comp}_2(h)$. Thus $\rho_2(\tau)$ lies in the pointwise stabilizer of the spaces $C_j\otimes\QQ_2$, which is
+$\MT(M)(\QQ_2)$ by Step~1. Hence $\rho_2(\tau)$ fixes $\mathrm{comp}_2(h')$ for every Hodge class $h'$ of every tensor
+construction. Uniqueness gives $h'^\tau=h'$, so $\tau c(h')=c(h'^\tau)=c(h')$. All de Rham coordinates of all Hodge classes therefore lie
+in $L$, and $K_M=L$. The extension $K_M/K$ is Galois because $G_K$ permutes the set of these coordinates, by $\tau c(h)=c(h^\tau)$.
+Write $\varphi\colon\Gal(K_M/K)\to\prod_j\GL(C_j)$ for the action on the finite list. It is injective: an element acting trivially fixes
+the coordinates of the $C_j$, which generate $K_M=L$.
+
+\emph{Step 3: definition of $G(M)$.} Let $G(M)$ be the closed subscheme of $\GL(M_B)\times\GG_m$ consisting of those $g$
+with $g(C_j)=C_j$ for all $j$ and $(g|_{C_j})_j\in\varphi(\Gal(K_M/K))$. It is defined over $\QQ$, it is a group, and it is a finite
+union of cosets of the pointwise stabilizer, which is $\MT(M)$.
+
+\emph{Step 4: comparison.} For $\tau\in G_K$, Step~2 shows that $\rho_\ell(\tau)$ maps $C_j\otimes\QQ_\ell$ to itself and acts there by
+$\varphi(\tau|_{K_M})$. Hence $\rho_\ell(G_K)\subset G(M)(\QQ_\ell)$ and $G_\ell(M)\subset G(M)_{\QQ_\ell}$. Every coset of
+$\MT(M)_{\QQ_\ell}$ in $G(M)_{\QQ_\ell}$ contains some $\rho_\ell(\tau)$, since every element of $\Gal(K_M/K)$ lifts to $G_K$.
+Moreover $G_\ell(M)\supset G_\ell(M)^\circ=\MT(M)_{\QQ_\ell}$ by Theorem~\ref{thm:A}. Therefore $G_\ell(M)=G(M)_{\QQ_\ell}$. The
+identity component is $\MT(M)$, and $\pi_0\simeq\Gal(K_M/K)$, where $G_K\to\pi_0$ is restriction to $K_M$.
+
+Let $K\subset K'\subset\overline K$. If $K'/K$ is finite, then $G_{K'}$ is open in $G_K$. So $G_\ell(M_{K'})$ has the same identity
+component, and it consists of the cosets met by $\rho_\ell(G_{K'})$. These are indexed by the image of $G_{K'}$ in $\Gal(K_M/K)$, which is
+$\Gal(K_M/K_M\cap K')\simeq\Gal(K'K_M/K')$. For arbitrary $K'$, suppose $G_\ell(M_{K'})$ is connected. Then it lies in
+$G_\ell(M)^\circ=\MT(M)_{\QQ_\ell}$, so $\varphi(\tau|_{K_M})=1$ for every $\tau\in G_{K'}$. By injectivity of $\varphi$, $G_{K'}$ fixes $K_M$,
+i.e.\ $K'\supset K_M$. This proves (2).
+
+\emph{Step 5: graded pieces.} The surjection $G_\ell(M)\to G_\ell(\gr^WM)$ has kernel inside the unipotent radical of the stabilizer of $W$.
+The kernel is therefore unipotent, hence connected in characteristic zero, so the surjection induces an isomorphism on $\pi_0$. The
+composite $G_K\to\pi_0G_\ell(M)\to\pi_0G_\ell(\gr^WM)$ is the natural map for $\gr^WM$. By (2) the kernels of $G_K\to\pi_0G_\ell(M)$ and
+$G_K\to\pi_0G_\ell(\gr^WM)$ are $G_{K_M}$ and $G_{K_{\gr^WM}}$. Since the second map of the composite is an isomorphism, these kernels
+coincide, so $K_M=K_{\gr^WM}$.
+\end{proof}
+
+\begin{remark}
+Item (3) shows that the component group of a mixed motive is that of its semisimplification. The mixed statement contains no new
+arithmetic information on components. All new content is in the identity component, i.e.\ in the unipotent radical.
+
+The component formula in (2) is stated for finite $K'/K$ only. For infinite algebraic extensions new components can appear. For example,
+take $M=\QQ(1)$ over $K=\QQ$ and $K'=\overline\QQ\cap\mathbb R$. Then $K_M=\QQ\subset K'$, but $G_{K'}$ has order two and its image under
+the cyclotomic character is $\{\pm1\}$, so $G_\ell(M_{K'})$ is not connected.
+\end{remark}
+
+\begin{corollary}[Relations among periods]\label{mz:cor:periods}
+Let $K$ be a number field, $M\in\MM(K)$ and $M^+=M\oplus\QQ(1)$. Choose a $\QQ$-basis of $M_B$, a $K$-basis of $M_\dR$, and
+generators of $\QQ(1)_B$ and $\QQ(1)_\dR$. Let $P^+\in\Isom(M^+_B\otimes\CC,M^+_\dR\otimes_K\CC)$ be the matrix of $c$. Zariski
+closures are taken in these isomorphism schemes, viewed as $K$-varieties, and not in the affine space of all matrices. It is block diagonal,
+with the period matrix $P$ of $M$ and the period $\varpi\in K^\times(2\pi i)^{\pm1}$ of $\QQ(1)$ as blocks. Then the Zariski closure of $P^+$
+over $K$ is $P^+\cdot G(M)_\CC$, where $G(M)\subset\GL(M_B)\times\GG_m$ acts blockwise. Consequently the Zariski closure of
+$P$ over $K$ in $\Isom(M_B\otimes\CC,M_\dR\otimes_K\CC)$ is $P\cdot G'(M)_\CC$, where $G'(M)$ is the image of $G(M)$ in $\GL(M_B)$. In particular every
+polynomial with coefficients in $K$ that vanishes at $P$ vanishes on $P\cdot G'(M)(\CC)$.
+\end{corollary}
+This corollary rests on \cite[Theorem~5.2(4)]{House119}, a statement about the $\overline\QQ$-period torsor. No other result of
+this paper depends on it.
+\begin{proof}
+We use one elementary fact twice. Let $f$ be a morphism of varieties over a field $k_0\subset\CC$, let $Z$ be the Zariski closure over
+$k_0$ of a point $z$, and suppose $f(Z)$ is closed. Then $f(Z)$ is the Zariski closure over $k_0$ of $f(z)$. Indeed $f(Z)$ is closed,
+defined over $k_0$ and contains $f(z)$, and conversely $f^{-1}$ of that closure is closed over $k_0$ and contains $z$.
+
+\emph{Over $\overline\QQ$.} We use \cite[Theorem~1.5(2) and Theorem~5.2(4), p.~20]{House119} in exactly the following form: for a
+pair $(X,Y)$ of separated schemes of finite type over $\overline\QQ$, with $H=H^*(X,Y)\oplus\QQ(1)$, the Zariski closure over
+$\overline\QQ$ of the comparison point $P_H$ in the isomorphism scheme of $H$ is the torsor $P_H\cdot\MT(H)_\CC$ (after extension of
+scalars to $\CC$). It says nothing about the Nori motivic group. The motive $M$ is a subquotient of a finite sum of objects
+$H^{n_i}(X_i,Y_i)(j_i)$ for pairs over $K$. Put $X=\bigsqcup_iX_i$ and $Y=\bigsqcup_iY_i$, base changed to $\overline\QQ$. Then $M^+$ is
+a subquotient of a tensor construction on $H$, cut out by morphisms of motives; the Tate block of $H$ supplies the twists. The period matrix of the subquotient is obtained from $P_H$ by
+a morphism defined over $K$ on the incidence locus of isomorphisms respecting the subobjects that define the subquotient. That locus is
+closed, contains the torsor, and the morphism is equivariant for the surjection $\MT(H)\to\MT(M^+)$. The image of the torsor is the coset
+$P^+\cdot\MT(M^+)_\CC$, which is closed. By the elementary fact, the Zariski closure of $P^+$ over $\overline\QQ$ is
+$P^+\cdot\MT(M)_\CC$, because $\MT(M^+)=\MT(M)$ inside $\GL(M_B)\times\GG_m$. Equivalently, it is the torsor
+$Z=\{p:\ p(h)=c(h)\ \text{for all}\ h\in C_j,\ \text{all } j\}$, with the $C_j$ of Theorem~\ref{mz:thm:full}, Step~1. Its equations have
+coefficients in $K_M$.
+
+\emph{Over $K$.} The Zariski closure over $K$ is the union of the $\Gal(\overline\QQ/K)$-conjugates of $Z$. For $\tau\in\Gal(\overline\QQ/K)$
+the conjugate is $\tau Z=\{p:\ p(h)=\tau(c(h))\}=\{p:\ p(h)=c(h^\tau)\}$, by Step~2 of Theorem~\ref{mz:thm:full}. Choose
+$g\in G(M)(\CC)$ with $g|_{C_j}=\varphi(\tau|_{K_M})$ for all $j$. Then $P^+g\in\tau Z$, so $\tau Z=P^+g\cdot\MT(M)_\CC$. The union
+over $\tau$ is $P^+\cdot G(M)_\CC$.
+
+\emph{Projection.} The projection to the first block is defined over $K$. It maps $P^+\cdot G(M)_\CC$ onto
+$P\cdot G'(M)_\CC$, a finite union of cosets of the closed subgroup $G'(M)^\circ$, hence closed. The elementary fact gives the
+second statement.
+\end{proof}
+
+\section{Abel--Jacobi maps: the Hodge and \texorpdfstring{$\ell$}{l}-adic kernels agree}\label{mz:sec:aj}
+
+Let $X/K$ be smooth and projective, and let $r\ge1$. For a codimension-$r$ cycle $Z$ on $X$ whose class in
+$H^{2r}(X_\CC,\ZZ(r))$ vanishes, Griffiths' Abel--Jacobi invariant $\mathrm{AJ}_\CC(Z)$ lies in the intermediate Jacobian
+$J^r(X_\CC)=T_\CC/(F^0T_\CC+T)$, where $T=H^{2r-1}(X_\CC,\ZZ(r))/\mathrm{tors}$. Jannsen's continuous \'etale Abel--Jacobi map
+\cite[\S6]{Jannsen88} takes values in $H^1(G_K,H^{2r-1}(X_{\overline K},\ZZ_\ell(r)))$, which includes the torsion part; $H^1$ of that
+torsion part can be nonzero. We follow the convention of \cite[pp.~5, 7]{Charles}, who works modulo torsion: we push the map out to the
+torsion-free quotient
+\[
+T_\ell=H^{2r-1}(X_{\overline K},\ZZ_\ell(r))/\mathrm{tors},
+\]
+and write $\mathrm{AJ}_\ell(Z)\in H^1(G_K,T_\ell)$ for the result \cite[\S2]{Charles}. All $\ell$-adic statements below refer to this
+convention. Both maps are additive. For a list $\underline Z=(Z_1,\dots,Z_s)$ of such cycles we write
+$\mathrm{AJ}_\CC\colon\ZZ^s\to J^r(X_\CC)$ and $\mathrm{AJ}_\ell\colon\ZZ_\ell^s\to H^1(G_K,T_\ell)$ for the induced maps on coefficient
+vectors.
+
+We prove Corollary~\ref{cor:AJ}: for every list $\underline Z$ as above and every covered prime $\ell$ (in particular $\ell=2$,
+unconditionally),
+\begin{equation}\label{mz:eq:ajkernel}
+\ker\bigl(\mathrm{AJ}_\ell\colon\ZZ_\ell^s\to H^1(G_K,T_\ell)\bigr)=\ker\bigl(\mathrm{AJ}_\CC\colon\ZZ^s\to J^r(X_\CC)\bigr)\otimes\ZZ_\ell .
+\end{equation}
+
+\begin{corollary}\label{mz:cor:aj}
+In the situation of Corollary~\ref{cor:AJ}, let $Z=\sum n_iZ_i$ with $n\in\ZZ^s$, and let $\ell$ be a covered prime, for instance
+$\ell=2$.
+\begin{enumerate}
+\item $\mathrm{AJ}_\ell(Z)=0$ if and only if $\mathrm{AJ}_\CC(Z)$ is torsion of order prime to $\ell$.
+\item If every prime is covered, then $\mathrm{AJ}_\CC(Z)=0$ if and only if $\mathrm{AJ}_\ell(Z)=0$ for every prime $\ell$.
+\item $\mathrm{AJ}_\CC(Z)$ has infinite order if and only if $\mathrm{AJ}_\ell(Z)$ has infinite order. With $\ell=2$ this is
+unconditional.
+\item The images of $\ZZ^s$ under $\mathrm{AJ}_\CC$ and of $\ZZ_\ell^s$ under $\mathrm{AJ}_\ell$ have the same rank.
+\end{enumerate}
+\end{corollary}
+For divisors and zero-cycles these comparisons reduce to Kummer theory on Picard and Albanese varieties. \cite[pp.~3--4]{Charles}
+treats variational cases under restrictions on fixed parts, and recalls the case of algebraically trivial cycles in
+\cite[Remark~2, p.~19]{Charles}.
+
+\begin{proof}[Proof of Corollary~\ref{mz:cor:aj}]
+Put $\Lambda=\ker\mathrm{AJ}_\CC\subset\ZZ^s$. Inside $\ZZ_\ell^s$ we have $(\Lambda\otimes\ZZ_\ell)\cap\ZZ^s=\{n:\ mn\in\Lambda$ for some
+$m$ prime to $\ell\}$, which gives (1). Then (2) follows because the intersection over all $\ell$ of these localizations is $\Lambda$, as
+$\ZZ^s/\Lambda$ is finitely generated. Next, $\mathrm{AJ}_\ell(n)$ is torsion iff $n\in(\Lambda\otimes\QQ_\ell)\cap\ZZ^s=(\Lambda\otimes\QQ)\cap\ZZ^s$,
+iff $\mathrm{AJ}_\CC(n)$ is torsion. This is (3). Finally (4) holds because both ranks equal $s-\operatorname{rank}\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:AJ}]
+\emph{Step 1: the extension.} Let $Y=\bigcup_i|Z_i|$ and $U=X\setminus Y$; $Y$ has pure codimension $r$. Consider the localization sequence,
+in integral Betti cohomology (mixed Hodge structures) and in $\ell$-adic cohomology over $\overline K$ ($G_K$-modules),
+\[
+H^{2r-1}_Y(X)\to H^{2r-1}(X)\to H^{2r-1}(U)\to H^{2r}_Y(X)\to H^{2r}(X).
+\]
+\emph{Semi-purity and purity.} We use, in integral Betti cohomology: for a closed subset $Y'\subset X$ of codimension at least $c$,
+$H^j_{Y'}(X,\ZZ)=0$ for $j<2c$, and $H^{2c}_{Y'}(X,\ZZ)(c)$ is free on the classes of the components of codimension exactly $c$, as a
+mixed Hodge structure of type $(0,0)$. This follows by induction on $\dim Y'$ (working componentwise on $X$). It is immediate for $Y'=\emptyset$. If
+every component of $Y'$ has codimension $c'>c$, the assertion for $c'$ gives $H^j_{Y'}(X)=0$ for $j<2c'$, hence for $j\le 2c$, which
+is the assertion for $c$. So we may assume that some component has codimension exactly $c$. Let $Z'\subset Y'$ be the
+union of the singular locus and the components of codimension at least $c+1$; then $\dim Z'<\dim Y'$ and $Z'$ has codimension at least
+$c+1$. By induction $H^j_{Z'}(X)=0$ for $j\le 2c+1$, so the
+localization sequence identifies $H^j_{Y'}(X)$ with $H^j_{Y'\setminus Z'}(X\setminus Z')$ for $j\le 2c$. The latter is a smooth closed
+embedding of pure codimension $c$, so the integral Thom isomorphism gives $0$ for $j<2c$ and $H^0(Y'\setminus Z')$ for $j=2c$, after the
+twist $(c)$; the Thom isomorphism is an isomorphism of mixed Hodge structures. Apply this with $Y'=Y$ and $c=r$. The same statements
+with $\ZZ/\ell^n$ coefficients follow from the Artin comparison with finite coefficients, which respects supports; the identification of
+the generators with the cycle classes of the components is \cite[Cycle, 2.2.6--2.2.10]{SGA4half}. All these groups are finite, so they pass to the limit over $n$ and
+hold with $\ZZ_\ell$ coefficients. The group $G_K$ permutes the geometric components. Let
+$Y_1,\dots,Y_t$ be the irreducible components of $Y$ over $K$. Their fundamental classes (sums over geometric components) are $G_K$-fixed.
+Write $Z_i=\sum_k a_{ik}Y_k$. The column map
+$\alpha\colon\ZZ^s\to H^{2r}_Y(X)(r)$, $e_i\mapsto\sum_ka_{ik}[Y_k]$, lands in
+$N:=\ker\bigl(H^{2r}_Y(X)(r)\to H^{2r}(X)(r)\bigr)$, because each $Z_i$ is homologous to zero. Pull back the sequence
+$0\to H^{2r-1}(X)(r)\to H^{2r-1}(U)(r)\to N\to0$ along $\alpha$, and push out along $H^{2r-1}(X)(r)\to T$. (The sequences printed in
+\cite[pp.~7, 9]{Charles} end with ``$\to0$'' after the support term; in general the last term must be the kernel $N$, as here.) This gives an extension
+\begin{equation}\label{mz:eq:ext}
+0\to T\to E\xrightarrow{\ \pi\ }\ZZ^s\to0
+\end{equation}
+of integral mixed Hodge structures. Its class does not depend on the choice of $Y$: for $Y\subset Y'$ the localization sequences are
+compatible, the column map for $Y'$ is that for $Y$ followed by $H^{2r}_Y\to H^{2r}_{Y'}$, and the pulled-back extensions coincide by
+functoriality. The same operations give an extension $0\to T_\ell\to E_\ell\to\ZZ_\ell^s\to0$ of continuous
+$G_K$-modules, and the Artin comparison identifies it with \eqref{mz:eq:ext}$\otimes\ZZ_\ell$. Both $E$ and $E_\ell$ are free of finite
+rank. The extension with supports is written out integrally in \cite[\S7.1, p.~1266]{Chida} (\'etale) and \cite[\S4.2]{Nekovar}
+(Betti, Griffiths). We do not need $E_\QQ$ to be a Nori motive. Put $V=H^{2r-1}(U)(r)\oplus\QQ(0)^s$, a Nori motive over $K$. Rationally
+$E_\QQ=\{(u,n)\in V_B:\ \partial u=\alpha(n)\}$ is a sub-mixed Hodge structure of $V_B$, and $E_\ell\otimes_{\ZZ_\ell}\QQ_\ell$ is the
+corresponding $G_K$-stable subspace of $V_\ell$; they match under comparison.
+
+\emph{Step 2: the two kernels as images of invariants.} The connecting map of \eqref{mz:eq:ext},
+\[
+\ZZ^s\longrightarrow\Ext^1_{\mathrm{MHS}_\ZZ}(\ZZ(0),T)=J^r(X_\CC),
+\]
+is $\mathrm{AJ}_\CC$ up to sign. This integral identification is \cite[Lemma~9.2]{Jannsen90}; its proof refers to
+\cite[Thm.~7.11]{EsnaultViehweg} and \cite[Lemma~1.22]{JannsenDH} for agreement with Griffiths' integration definition. It is also stated in
+\cite[Prop.~9, p.~9]{Charles}. An integral class $n$ lies in its kernel iff the pullback extension splits, i.e.\ iff
+$n=\pi(e)$ for some $e\in E$ which is a Hodge class. Hence $\ker\mathrm{AJ}_\CC=\pi(L)$ with $L:=\Hdg(E_\QQ)\cap E$. On the $\ell$-adic
+side, Jannsen's continuous \'etale Abel--Jacobi map \cite[\S6]{Jannsen88} takes values in $H^1(G_K,H^{2r-1}(X_{\overline K},\ZZ_\ell(r)))$;
+as said at the start of this section, we push it out to the torsion-free quotient $T_\ell$. With this convention the
+connecting map $\ZZ_\ell^s=H^0(G_K,\ZZ_\ell^s)\to H^1(G_K,T_\ell)$ is $\mathrm{AJ}_\ell$ up to sign, by \cite[Lemma~9.4]{Jannsen90}, whose
+proof uses \cite[Lemma~9.5 and \S9.6]{Jannsen90}; it is also stated in \cite[Prop.~7, p.~7]{Charles}. (Equivalently, one may define
+$\mathrm{AJ}_\ell$ as this extension class.) By exactness of continuous cohomology for this sequence of finite free $\ZZ_\ell$-modules,
+$\ker\mathrm{AJ}_\ell=\pi(E_\ell^{G_K})$.
+
+\emph{Step 3: Galois invariants are Hodge.} Put $G=G_\ell(V)$. By Theorem~\ref{thm:A}, $G^\circ=\MT(V)\otimes\QQ_\ell$. The group
+$\MT(V)$ preserves the sub-Hodge structure $E_\QQ$, and a vector of $E_\QQ$ is a Hodge class of $E_\QQ$ iff it is one of $V_B$. Hence
+$V_0:=(E\otimes\QQ_\ell)^{G^\circ}=\Hdg(E_\QQ)\otimes\QQ_\ell$. Since $G^\circ$ is normal in $G$ and $E\otimes\QQ_\ell$ is $G_K$-stable, the
+group $G_K$ preserves $V_0$. Conversely every $G_K$-invariant vector of $E\otimes\QQ_\ell$ is fixed by $G\supset G^\circ$, so lies in $V_0$. The projection
+$\pi\colon V_0\to\QQ_\ell^s$ is injective, because its kernel lies in $\Hdg(T_\QQ)\otimes\QQ_\ell=0$ by Lemma~\ref{mz:lem:inject} ($T$ has
+weight $-1$). The projection is also $G_K$-equivariant, and $G_K$ acts trivially on $\QQ_\ell^s$. Hence $G_K$ acts trivially on $V_0$, and
+$(E\otimes\QQ_\ell)^{G_K}=V_0$. No geometric connectedness of $X$ and no Nori structure on $E_\QQ$ were used.
+
+\emph{Step 4: integrality.} Thus $E_\ell^{G_K}=(\Hdg(E_\QQ)\otimes\QQ_\ell)\cap(E\otimes\ZZ_\ell)$. The lattice $L$ is saturated in $E$, so a
+basis of $L$ extends to a basis of $E$. In such a basis a vector of $E\otimes\ZZ_\ell$ lies in $L\otimes\QQ_\ell$ iff its remaining coordinates
+vanish. Hence $E_\ell^{G_K}=L\otimes\ZZ_\ell$, and
+$\ker\mathrm{AJ}_\ell=\pi(L\otimes\ZZ_\ell)=\pi(L)\otimes\ZZ_\ell=\ker\mathrm{AJ}_\CC\otimes\ZZ_\ell$, by flatness of $\ZZ\to\ZZ_\ell$.
+\end{proof}
+
+\begin{remark}
+Only the connected statement (Theorem~\ref{thm:A}) for the single mixed motive $V$ enters, and Step~3 shows that no finite
+extension of $K$ is needed. The unipotent radical is essential. The pure theorem only identifies the images of $\MT(E_\QQ)$ and
+$G_\ell(E_\QQ)^\circ$ on $\gr^WE_\QQ=T_\QQ\oplus\QQ(0)^s$, and these images do not see the extension class. Step~3 uses the equality of the
+groups on $E_\QQ$ itself, including their unipotent radicals.
+\end{remark}
+
+\medskip\noindent{\small Page and theorem locators refer to the versions listed; for \cite{Deligne82}, \cite{Arapura},
+\cite{Jossen14}, \cite{BPS} and \cite{Nekovar} they refer to the author or arXiv versions.}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Andre92} Y.~Andr\'e, \emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part},
+  Compositio Math.\ \textbf{82} (1992), 1--24.
+\bibitem{Deligne82} P.~Deligne (notes by J.~S.~Milne), \emph{Hodge cycles on abelian varieties}, in: Hodge cycles, motives, and
+  Shimura varieties, LNM 900, Springer, 1982, 9--100.
+\bibitem{HMS} A.~Huber and S.~M\"uller-Stach, \emph{Periods and Nori motives}, Ergebnisse 65, Springer, 2017.
+\bibitem{Jossen14} P.~Jossen, \emph{On the Mumford--Tate conjecture for $1$-motives}, Invent.\ Math.\ \textbf{195} (2014), 393--439.
+\bibitem{Charles} F.~Charles, \emph{On the zero locus of normal functions and the \'etale Abel--Jacobi map}, Int.\ Math.\ Res.\
+  Not.\ IMRN (2010), doi:10.1093/imrn/rnp184.
+\bibitem{Hex01938} \emph{Absolute Hodge classes and the Mumford--Tate conjecture: a common argument for smooth projective
+  cohomology}, anonymous research draft dated 13 December 2026, posted as hexagon:2612.01938v1.
+\bibitem{OpenAI-ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties}, preprint, 11 December 2026,
+  \url{https://github.com/openai/math}
+\bibitem{OpenAI-M} OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint dated 9 December 2026 (released
+  11 December 2026).
+\bibitem{OpenAI-ATG} OpenAI, \emph{Arithmetic tensor geometry}, preprint dated 9 December 2026 (released 11 December 2026).
+\bibitem{OpenAI-ADC} OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations}, preprint dated 9 December 2026
+  (released 11 December 2026).
+\bibitem{Wang} H.~Wang, \emph{Mumford--Tate comparison and arithmetic monodromy}, preprint v3, 15 December 2026,
+  \url{https://github.com/whyqqe/odd-prime-comparison}
+\bibitem{LL} C.~D.~Long and A.-A.~Le Blanc, \emph{A relative Grothendieck--Andr\'e period theorem for arbitrary mixed Nori
+  motives}, hexagon:2612.01663v1, December 2026.
+\bibitem{House119} D.~Goel, \emph{Kontsevich and Zagier's (2001) Problem~1 solved: all algebraic relations among periods are
+  decidable}, hexagon:2612.01785v1, 13 December 2026.
+\bibitem{House121} D.~Goel, \emph{Deligne's absolute Hodge conjecture holds for all smooth projective complex varieties},
+  hexagon:2612.01812v2, 15 December 2026.
+\bibitem{BPS} P.~Brosnan, G.~Pearlstein and C.~Schnell, \emph{The locus of Hodge classes in an admissible variation of mixed
+  Hodge structure}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{348} (2010), 657--660.
+\bibitem{SGA4half} P.~Deligne, \emph{Cohomologie \'etale} (SGA~4$\frac12$), LNM 569, Springer, 1977.
+\bibitem{SteenbrinkZucker} J.~Steenbrink and S.~Zucker, \emph{Variation of mixed Hodge structure.~I}, Invent.\ Math.\ \textbf{80}
+  (1985), 489--542.
+\bibitem{Deligne74} P.~Deligne, \emph{La conjecture de Weil.~I}, Publ.\ Math.\ IH\'ES \textbf{43} (1974), 273--307.
+\bibitem{Deligne70} P.~Deligne, \emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers}, LNM 163, Springer, 1970.
+\bibitem{Arapura} D.~Arapura, \emph{An abelian category of motivic sheaves}, Adv.\ Math.\ \textbf{233} (2013), 135--195.
+\bibitem{Jannsen88} U.~Jannsen, \emph{Continuous \'etale cohomology}, Math.\ Ann.\ \textbf{280} (1988), 207--245.
+\bibitem{Chida} M.~Chida, \emph{Selmer groups and central values of $L$-functions for modular forms}, Ann.\ Inst.\ Fourier
+(Grenoble) \textbf{67} (2017), no.~3, 1231--1276.
+\bibitem{Nekovar} J.~Nekov\'a\v{r}, \emph{Beilinson's conjectures}, in: Motives (Seattle, WA, 1991), Proc.\ Sympos.\ Pure Math.\
+\textbf{55}, Part~1, Amer.\ Math.\ Soc., 1994, 537--570.
+\bibitem{Jannsen90} U.~Jannsen, \emph{Mixed motives and algebraic K-theory}, Lecture Notes in Math.\ 1400, Springer, 1990.
+\bibitem{EsnaultViehweg} H.~Esnault and E.~Viehweg, \emph{Deligne--Beilinson cohomology}, in: Beilinson's conjectures on special values
+of $L$-functions, Perspect.\ Math.\ 4, Academic Press, 1988, 43--91.
+\bibitem{JannsenDH} U.~Jannsen, \emph{Deligne homology, Hodge-$\mathcal D$-conjecture, and motives}, in: Beilinson's conjectures on
+special values of $L$-functions, Perspect.\ Math.\ 4, Academic Press, 1988, 305--372.
+\bibitem{Katz72} N.~M.~Katz, \emph{Algebraic solutions of differential equations ($p$-curvature and the Hodge filtration)}, Invent.\
+Math.\ \textbf{18} (1972), 1--118.
+\bibitem{DDMS} J.~D.~Dixon, M.~P.~F.~du~Sautoy, A.~Mann and D.~Segal, \emph{Analytic pro-$p$ groups}, 2nd ed., Cambridge Stud.\ Adv.\
+Math.\ 61, Cambridge Univ.\ Press, 1999.
+\end{thebibliography}
+
+\end{document}
