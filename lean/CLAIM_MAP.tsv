@@ -1,0 +1,57 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes	comparator
+Corollary 3.5	306–317	MixedMT.corollary3_5	PROVED GIVEN dyadic comparison at level and projection data	Theorem 15.3 at level and common subquotient projections.	yes
+Lemma 4.4	597–704	MixedMT.lineResidue	PROVED GIVEN binary grid and marker data	Binary meet, resolution and auxiliary marker rules. The scale estimates are input.	yes
+Lemma 4.5	708–738	MixedMT.arrowTransport	PROVED GIVEN same-selection size equalities	The simultaneous macroscopic size comparison.	yes
+Lemma 4.7	808–934	MixedMT.orbitDescent	PROVED GIVEN odd tests and approximation data	Rationality step for the equations from short relations and local obstruction data.	yes
+Theorem 4.2	455–467,936–976	MixedMT.theorem4_2	PROVED GIVEN W and odd test data	W, local test constructions, purity, Plücker and positive tensor detectors.	yes
+Corollary 4.8	978–995	MixedMT.corollary4_8	PROVED GIVEN W, odd tests and projection data	Odd comparison with W and the two image descriptions.	yes
+Theorem 5.1	1007–1011	MixedMT.theorem5_1	PROVED GIVEN number field inputs	The dyadic and odd number field inputs at a covered prime.	yes
+Proposition 6.3	1127–1323	MixedMT.persistence	PROVED GIVEN return, germ and polarization data	Marked germ, analytic return, local cuts, saturation and polarization data.	yes
+Theorem A	112–119,1325–1341	MixedMT.theoremA	PROVED GIVEN point and spread inputs	Full mixed group and radical. W only away from two.	yes
+Remark 1.1	182–192	MixedMT.splitting	PROVED GIVEN point, spread and section data	Linear descent and the finite quotient on connected invariants. W only away from two.	yes
+Proposition 7.2	1409–1432	MixedMT.numberFieldTransport	PROVED GIVEN number field and grade data	One vector by the grade-zero projection. Odd étale transport uses W and P.	yes
+Section 7.3	1434–1513	MixedMT.graphComparison	PROVED GIVEN paired graph data	Mixed graph line, conditional on the two size formulas and comparison.	yes
+Theorem B	121–126,1359–1586	MixedMT.theoremB	PROVED GIVEN point, family and exterior inputs	Per tensor Hodge vector and automorphism. De Rham and two, plus odd étale under W and P.	yes
+Corollary C	128–132	MixedMT.corollaryC	PROVED GIVEN comparison and group inputs	One rational equation set, components and coordinate field. Odd comparison uses W and P.	yes
+Theorem 8.1(1)	1594–1598,1611–1641	MixedMT.theorem8_1_1	PROVED GIVEN comparison and group inputs	One rational form for every fully covered prime.	yes
+Theorem 8.1(2)	1599–1604,1611–1647	MixedMT.theorem8_1_2	PROVED GIVEN comparison and group inputs	Common quotient with coordinate action, finite base change and necessity for arbitrary extensions.	yes
+Theorem 8.1(3)	1605–1606,1649–1654	MixedMT.theorem8_1_3	PROVED GIVEN comparison, group and grading inputs	Graded restriction on components and equality of fields by the Galois correspondence.	yes
+Corollary 8.3	1665–1702	MixedMT.periods	PROVED GIVEN comparison, group and period inputs	Both isomorphism loci and polynomial vanishing. Uses the period theorem for a pair.	yes
+Corollary D	134–143,1704–1812	MixedMT.corollaryD	PROVED GIVEN comparison and extension data	Integral tensor extension and order on integral vectors. W only away from two.	yes
+Corollary 9.1(1)	1726–1730,1741–1743	MixedMT.corollary9_1_1	PROVED GIVEN comparison and extension data	Prime-to-p torsion.	yes
+Corollary 9.1(2)	1731,1743–1744	MixedMT.corollary9_1_2	PROVED GIVEN all primes covered with comparison and extension data	Vanishing at every prime when every prime is covered.	yes
+Corollary 9.1(3)	1732–1733,1744–1745	MixedMT.corollary9_1_3	PROVED GIVEN comparison and extension data	Infinite order.	yes
+Corollary 9.1(4)	1734,1745–1746	MixedMT.corollary9_1_4	PROVED GIVEN comparison and extension data	Ranks over the integers and local integers.	yes
+Lemma 4.3, weight change	516–539,551–584	MixedMT.Shear.entry	PROVED	A weight drop of two absorbs linear growth in the scale ratio bound.	no
+Lemma 4.3, shear and inverse	551–584	MixedMT.Shear.bounded	PROVED	Fixed-basis sup norm estimate from a bound on entries.	no
+Lemma 4.6, displacement	742–804	MixedMT.Columns.allDepths	PROVED	Power, exact depth and injection in a p-adic lattice at the appropriate arithmetic level.	no
+Lemma 4.6, fixation	742–804	MixedMT.Columns.fixedFromTests	PROVED GIVEN measurement tests and mark placement	The test at all large depths rules out a moved column.	no
+Lemma 4.6, column count	758–780	MixedMT.Columns.markCount	PROVED	Possible column marks on the cut.	no
+Lemmas 4.6–4.7, packet size	758–780,844–870	MixedMT.Estimates.oddPackets	PROVED GIVEN packet mass lower bound	Includes upward rounding in the logarithmic cut.	no
+Lemma 4.7, entropy	900–926	MixedMT.Readings.entropyBounds	PROVED GIVEN cell overlap and size ratio	Both conditional entropy bounds for the uniform finite label, without equal cell sizes.	no
+Lemma 4.7, duality	808–934	MixedMT.Orbit.annihilator_baseChange	PROVED	Annihilators commute with scalar extension in finite dimension.	no
+Lemma 4.7, span	808–934	MixedMT.Orbit.orbitSpan	PROVED GIVEN row obstruction, maximality and reduction	Recover the span of covectors from rational approximants to its annihilator.	no
+Section 4.6, density	936–976	MixedMT.Equations.annihilator	PROVED	Identify the annihilator of the span of evaluations.	no
+Section 4.6, equations	936–976	MixedMT.Equations.stabilizer	PROVED GIVEN evaluation, density and cutting degree	The right-translation stabilizer recovers the subgroup.	no
+Section 4.6, determinant	936–976	MixedMT.DetQuotient.stabilizes_line_iff	PROVED	The Plücker line detects the subspace, including dimension zero.	no
+Section 4.6, exterior criterion	936–976	MixedMT.Equations.plucker	PROVED GIVEN evaluation, density and cutting degree	Identify the group as the stabilizer of the extended determinant line.	no
+Section 4.6, combined mixed comparison	455–467,936–976	MixedMT.comparisonFromBands	PROVED GIVEN W and the indicated mixed test and geometric data	Rational degree space, p-adic extension, orbit and column tests on local points.	no
+Lemma 6.1, finite quotient	1076–1096	MixedMT.Hilbert.specialize	PROVED GIVEN finite cover, Hilbert and pro-p data	From full decomposition in a Galois closure to full arithmetic image.	no
+Proposition 6.3, mass	1175–1213	MixedMT.Estimates.dyadicReturn	PROVED GIVEN return estimate	Dyadic exponent inequality with downward rounding.	no
+Proposition 6.3, congruences	1197–1246	MixedMT.Columns.eventuallyClose	PROVED GIVEN dyadic transport and obstruction placement	Varying operators over the return sheets.	no
+Proposition 6.3, index	1246–1258	MixedMT.Columns.saturationIndex	PROVED	Explicit injection into the lattice quotient in adapted coordinates.	no
+Proposition 6.3, fixation	1246–1261	MixedMT.Columns.fixedOnReturn	PROVED GIVEN congruence, unit coordinate and index upper bound	Every translate equals the marked column.	no
+Lemma 7.1, orthogonal summand	1385–1406	MixedMT.Polarized.direct_summand	PROVED GIVEN nondegeneracy on the indicated subspaces	Retraction compatible with the quotient.	no
+Lemma 7.1, conjugate	1385–1406	MixedMT.Polarized.pure_transport	PROVED GIVEN polarization, projector squares, ambient pure transport	The same rational image for two and, under P, odd primes.	no
+Proposition 7.2, rational descent	1421–1432	MixedMT.projectedHodgeVector	PROVED	A rational projection with an injective restriction determines its local lift.	no
+Lemma 7.3, lift	1533–1542	MixedMT.DetQuotient.lift_independence	PROVED	Wedging kills changes of lift.	no
+Lemma 7.3, exterior injection	1533–1542	MixedMT.DetQuotient.inclusion_injective	PROVED	Top exterior power tensored with the quotient embeds into the next exterior power.	no
+Lemma 7.3, naturality	1533–1542	MixedMT.DetQuotient.natural	PROVED	Compatibility with a commutative diagram of linear maps.	no
+Lemma 7.3, recovery	1543–1557	MixedMT.DetQuotient.recover	PROVED	Unique quotient vector after testing image membership over an extension.	no
+Lemma 7.3, comparison	1543–1557	MixedMT.DetQuotient.compare_quotient	PROVED	Injectivity after base change with a fixed nonzero determinant vector.	no
+Remark 1.1, linear descent	182–192	MixedMT.sectionAfterExtension	PROVED	Solvability in the prescribed subspace descends.	no
+Section 9, intersection	1808–1812	MixedMT.aj_lattice_intersection	PROVED	Intersection with a rational kernel in a completed lattice.	no
+Section 9, cyclic presentation	1741–1746	MixedMT.aj_tmul_eq_zero_iff	PROVED	Exact torsion criterion under p-adic scalar extension.	no
+Example, integral order	—	MixedMT.IndexTwo.betti_order	PROVED	The unit has order two in the integral quotient.	no
+Example, order at two	—	MixedMT.IndexTwo.dyadic_order	PROVED	The unit still has order two at two.	no
+Example, other primes	—	MixedMT.IndexTwo.local_zero_iff	PROVED	The unit vanishes exactly at the odd primes.	no

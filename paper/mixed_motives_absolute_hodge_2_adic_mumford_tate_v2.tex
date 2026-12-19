@@ -57,7 +57,7 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25394385}{First version: December 18, 2026}.\footnotemark[1]\quad This version: December 19, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -74,11 +74,16 @@ the torsion-free quotient of $2$-adic cohomology; in particular a cycle
 has non-torsion complex Abel--Jacobi image if and only if its $2$-adic image is non-torsion, and an extension of motives splits
 as mixed Hodge structures if and only if it splits $2$-adically. At an odd prime $\ell$ the same statements hold only under two explicit
 hypotheses on the odd-prime comparison machinery that we use; these are not proved here, and we isolate
-exactly where they enter.
+exactly where they enter. To the extent permitted by Mathlib, the main results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (all times UTC).\\
-2026-12-18, 18:30 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25394385}{doi:10.5281/zenodo.25394385} (latest version at \href{https://doi.org/10.5281/zenodo.25394384}{doi:10.5281/zenodo.25394384}); GitHub (tag v1): \url{https://github.com/david44hello/paper_mixed-motives-absolute-hodge-2-adic-mumford-tate}}
-\setcounter{footnote}{1}
+2026-12-18, 18:11:44 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_mixed-motives-absolute-hodge-2-adic-mumford-tate/tree/v1}\\
+2026-12-18, 18:30:04 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25394385}{doi:10.5281/zenodo.25394385} (latest version at \href{https://doi.org/10.5281/zenodo.25394384}{doi:10.5281/zenodo.25394384}).\\
+2026-12-19, 00:17:46 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.04102v1}{hexagon:2612.04102v1} (published live at 00:38:02 UTC the same day).\\
+2026-12-19, 23:48 UTC --- v2 (Zenodo / DataCite DOI \& GitHub tag \texttt{v2}): Added Lean~4 verification; registered \href{https://doi.org/10.5281/zenodo.25432749}{doi:10.5281/zenodo.25432749}; GitHub (tag \texttt{v2}, including Lean): \url{https://github.com/david44hello/paper_mixed-motives-absolute-hodge-2-adic-mumford-tate/tree/v2/lean}}
+\footnotetext[2]{\raggedright To the extent permitted by Mathlib, the main results are verified in Lean~4 with zero custom axioms, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. (Details: For Theorems~A and~B, Corollaries~C and~D, splitting and periods, we verify the deductions on realization data, including equality of the integral kernels. Explicit hypotheses include the cited results, the prime conditions of Table~1 and the geometric and analytic steps constructing the comparison data and measurement tests.) \url{https://github.com/david44hello/paper_mixed-motives-absolute-hodge-2-adic-mumford-tate/tree/v2/lean}}
+\footnotetext[3]{Polished version of paper forthcoming.}
+\setcounter{footnote}{3}
 
 \section{Introduction}\label{sec:intro}
 

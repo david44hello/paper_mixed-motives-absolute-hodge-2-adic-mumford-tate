@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this manuscript, please use the metadata below."
+title: "The Mumford–Tate Conjecture Holds at the Prime 2 for Mixed Motives"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v2"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25394384"
+repository-code: "https://github.com/david44hello/paper_mixed-motives-absolute-hodge-2-adic-mumford-tate"

@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "MixedMT",
+  "definition_names": [],
+  "theorem_names": [
+    "MixedMT.corollary3_5",
+    "MixedMT.lineResidue",
+    "MixedMT.arrowTransport",
+    "MixedMT.orbitDescent",
+    "MixedMT.theorem4_2",
+    "MixedMT.corollary4_8",
+    "MixedMT.theorem5_1",
+    "MixedMT.persistence",
+    "MixedMT.theoremA",
+    "MixedMT.splitting",
+    "MixedMT.numberFieldTransport",
+    "MixedMT.graphComparison",
+    "MixedMT.theoremB",
+    "MixedMT.corollaryC",
+    "MixedMT.theorem8_1_1",
+    "MixedMT.theorem8_1_2",
+    "MixedMT.theorem8_1_3",
+    "MixedMT.periods",
+    "MixedMT.corollaryD",
+    "MixedMT.corollary9_1_1",
+    "MixedMT.corollary9_1_2",
+    "MixedMT.corollary9_1_3",
+    "MixedMT.corollary9_1_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
